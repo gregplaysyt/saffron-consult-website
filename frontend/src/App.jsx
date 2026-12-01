@@ -8,6 +8,7 @@ import News from './pages/News.jsx'
 import Forum from './pages/Forum.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import Article from './pages/Article.jsx'
 import { initReveal } from './reveal.js'
 
 // On navigation, scroll to the top of the page, or to a #hash target when one
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/travel-news" element={<News />} />
+          <Route path="/travel-news/:slug" element={<Article />} />
           <Route path="/forum" element={<Forum />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

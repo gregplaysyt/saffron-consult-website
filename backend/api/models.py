@@ -28,6 +28,8 @@ class NewsArticle(models.Model):
     excerpt = models.TextField()
     date = models.DateField()
     read_time = models.CharField(max_length=50)
+    slug = models.SlugField(blank=True)
+    body = models.TextField(blank=True)
     author = models.CharField(max_length=200)
     image_url = models.URLField(blank=True)
 

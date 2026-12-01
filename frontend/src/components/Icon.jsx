@@ -7,6 +7,12 @@ const ICONS = {
       <path d="m13 6 6 6-6 6" />
     </>
   ),
+  arrowLeft: (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  ),
   menu: (
     <>
       <path d="M3 6h18" />

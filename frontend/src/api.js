@@ -77,6 +77,12 @@ const FALLBACK_NEWS = [
   {
     id: 1,
     category: 'Wellness trends',
+    slug: 'quiet-travel',
+    body: [
+      'Quiet travel is exactly what it sounds like: a trip where the point is to rest, not to tick off a list. Bookings for do-nothing holidays have grown sharply over the past two years, and the people choosing them are often busy professionals who have realised that a packed itinerary leaves them more tired than the week they were escaping.',
+      'A slow itinerary is not empty. It usually keeps to one or two places, builds in long mornings with no alarm, and treats meals and a swim as the main events rather than gaps between sights. The difference is in what gets cut: early starts, internal flights and the pressure to see it all.',
+      'If you want to try it, start by halving the number of places you planned to visit. Leave at least one full day with nothing booked. The hardest part is usually giving yourself permission to do nothing, but that is also the part that does the most good.',
+    ],
     title: 'Quiet travel: why "do nothing" holidays are now the fastest-growing trip',
     excerpt:
       'More travellers are booking to rest rather than to see. We look at what a slow itinerary actually contains, and how to make space for it.',
@@ -88,6 +94,12 @@ const FALLBACK_NEWS = [
   {
     id: 2,
     category: 'Retreats',
+    slug: 'forest-bathing',
+    body: [
+      'Forest bathing began in Japan as shinrin-yoku, a practice of walking slowly in woodland with no goal beyond noticing the trees. Retreat designers now build it into itineraries alongside slow breakfasts and unplanned afternoons, and guests consistently rank these as the moments they remember most.',
+      'The science is encouraging, but the point is simpler: being in nature, without a screen or a schedule, lowers the noise in your head. You do not need a guided walk to feel it. A quiet hour under trees before lunch changes the shape of the rest of the day.',
+      'What used to sit in the spa brochure has moved into the main plan because it costs nothing and works for almost everyone. The only real requirement is time, which is exactly what a retreat is meant to give you.',
+    ],
     title: 'Forest bathing and slow mornings: the rituals now built into itineraries',
     excerpt:
       'Guided nature walks, long breakfasts and unplanned afternoons are moving from the spa brochure into the main plan.',
@@ -99,6 +111,12 @@ const FALLBACK_NEWS = [
   {
     id: 3,
     category: 'Spa',
+    slug: 'thermal-springs',
+    body: [
+      'Hot water has drawn travellers for centuries, and the best springs pair a soak with somewhere genuinely quiet to stay. The Blue Lagoon in Iceland and the onsen towns of Japan sit at opposite ends of the spectrum, but both understand the same idea: warm water, still air, nowhere to be.',
+      'The key is choosing a spring that matches the pace you want. Busy lagoons near airports are easy but rarely restful. Smaller onsen towns, where the bath is part of daily life rather than a day trip, tend to slow you down more completely.',
+      'Build a restful week around two or three soaks rather than a sprint between them. Pair each with a long meal and an early night, and the benefit compounds in a way a single visit never does.',
+    ],
     title: 'Thermal springs worth the journey, from Iceland to Japan',
     excerpt:
       'Hot water has drawn travellers for centuries. We pick the lagoons and onsen that pair best with a truly restful week.',
@@ -110,6 +128,12 @@ const FALLBACK_NEWS = [
   {
     id: 4,
     category: 'Sleep',
+    slug: 'sleep-tourism',
+    body: [
+      'Sleep tourism treats a full night of rest as the entire point of the trip. These stays use blackout rooms, cool temperatures, low or no Wi-Fi and sometimes a sleep coach to help guests reset habits they have been fighting for years.',
+      'The most effective retreats keep the days quiet and early, so the body can actually keep the new rhythm. A dark room is only half the answer. The other half is what happens between waking and sleeping.',
+      'It sounds extreme until you try it. Most guests report they have not slept that deeply in years, and the habit of an early night often outlasts the holiday itself.',
+    ],
     title: 'Sleep tourism: the retreats designed around a full night of rest',
     excerpt:
       'From blackout rooms to sleep coaches, some stays now treat deep rest as the whole point of the trip.',
@@ -121,6 +145,12 @@ const FALLBACK_NEWS = [
   {
     id: 5,
     category: 'Digital detox',
+    slug: 'digital-detox',
+    body: [
+      'The destinations that actually make you switch off have one thing in common: it is easier to leave the phone behind. Places with no signal, or a culture that treats the screen as rude, do the work for you so you do not have to rely on willpower.',
+      'The trick is to front-load the decision. Check in, put the phone in the safe or leave it in the room, and tell the people who matter that you will be offline. Once the first evening passes without it, the habit loosens quickly.',
+      'Most people find the first day uncomfortable and the third day freeing. By the end of a week, going back to the phone feels like an interruption rather than a relief, which is usually the sign that the trip worked.',
+    ],
     title: 'The destinations that actually make you switch off',
     excerpt:
       'No signal, no screens, no guilt. These are the places where leaving your phone in the room finally feels natural.',

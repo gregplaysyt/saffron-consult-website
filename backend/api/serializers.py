@@ -15,7 +15,7 @@ class DestinationSerializer(serializers.ModelSerializer):
 class NewsArticleSerializer(serializers.ModelSerializer):
     class Meta:
         model = NewsArticle
-        fields = ['id', 'category', 'title', 'excerpt', 'date', 'read_time', 'author', 'image_url']
+        fields = ['id', 'category', 'title', 'excerpt', 'date', 'read_time', 'author', 'image_url', 'slug', 'body']
 
 
 class ForumThreadSerializer(serializers.ModelSerializer):

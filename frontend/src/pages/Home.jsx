@@ -55,7 +55,7 @@ export default function Home() {
         <div className="container">
           <div className="hero__copy">
             <p className="eyebrow hero__rise" style={{ '--d': '0ms' }}>
-              Saffron
+              Saffron Consult
             </p>
             <h1 className="hero__rise" style={{ '--d': '90ms' }}>
               Travel that helps you slow down, not speed up.

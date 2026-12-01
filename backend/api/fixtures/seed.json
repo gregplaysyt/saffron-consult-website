@@ -6,7 +6,7 @@
       "name": "Ubud, Bali",
       "country": "Indonesia",
       "nights": "7 nights",
-      "price": "from \u20a64,900,000",
+      "price": "from ₦4,900,000",
       "region": "Asia",
       "image_url": "images/ubud.jpg",
       "slug": "ubud-bali",
@@ -20,7 +20,7 @@
       "name": "Kerala backwaters",
       "country": "India",
       "nights": "6 nights",
-      "price": "from \u20a63,400,000",
+      "price": "from ₦3,400,000",
       "region": "Asia",
       "image_url": "images/kerala.jpg",
       "slug": "kerala-backwaters",
@@ -34,7 +34,7 @@
       "name": "Santorini",
       "country": "Greece",
       "nights": "5 nights",
-      "price": "from \u20a62,700,000",
+      "price": "from ₦2,700,000",
       "region": "Europe",
       "image_url": "images/santorini.jpg",
       "slug": "santorini",
@@ -48,7 +48,7 @@
       "name": "Blue Lagoon",
       "country": "Iceland",
       "nights": "4 nights",
-      "price": "from \u20a63,100,000",
+      "price": "from ₦3,100,000",
       "region": "Europe",
       "image_url": "images/iceland.jpg",
       "slug": "blue-lagoon",
@@ -62,7 +62,7 @@
       "name": "Sedona",
       "country": "United States",
       "nights": "5 nights",
-      "price": "from \u20a63,900,000",
+      "price": "from ₦3,900,000",
       "region": "Americas",
       "image_url": "images/sedona.jpg",
       "slug": "sedona",
@@ -76,7 +76,7 @@
       "name": "Marrakech hammams",
       "country": "Morocco",
       "nights": "5 nights",
-      "price": "from \u20a62,200,000",
+      "price": "from ₦2,200,000",
       "region": "Africa",
       "image_url": "images/marrakech.jpg",
       "slug": "marrakech-hammams",
@@ -93,7 +93,9 @@
       "date": "2025-02-18",
       "image_url": "images/news-quiet.jpg",
       "read_time": "6 min read",
-      "author": "Nadia Aziz, Senior Retreat Designer"
+      "author": "Nadia Aziz, Senior Retreat Designer",
+      "slug": "quiet-travel",
+      "body": "Quiet travel is exactly what it sounds like: a trip where the point is to rest, not to tick off a list. Bookings for do-nothing holidays have grown sharply over the past two years, and the people choosing them are often busy professionals who have realised that a packed itinerary leaves them more tired than the week they were escaping.\n\nA slow itinerary is not empty. It usually keeps to one or two places, builds in long mornings with no alarm, and treats meals and a swim as the main events rather than gaps between sights. The difference is in what gets cut: early starts, internal flights and the pressure to see it all.\n\nIf you want to try it, start by halving the number of places you planned to visit. Leave at least one full day with nothing booked. The hardest part is usually giving yourself permission to do nothing, but that is also the part that does the most good."
     }
   },
   {
@@ -106,7 +108,9 @@
       "date": "2025-02-12",
       "image_url": "images/news-forest.jpg",
       "read_time": "4 min read",
-      "author": "Nadia Aziz, Senior Retreat Designer"
+      "author": "Nadia Aziz, Senior Retreat Designer",
+      "slug": "forest-bathing",
+      "body": "Forest bathing began in Japan as shinrin-yoku, a practice of walking slowly in woodland with no goal beyond noticing the trees. Retreat designers now build it into itineraries alongside slow breakfasts and unplanned afternoons, and guests consistently rank these as the moments they remember most.\n\nThe science is encouraging, but the point is simpler: being in nature, without a screen or a schedule, lowers the noise in your head. You do not need a guided walk to feel it. A quiet hour under trees before lunch changes the shape of the rest of the day.\n\nWhat used to sit in the spa brochure has moved into the main plan because it costs nothing and works for almost everyone. The only real requirement is time, which is exactly what a retreat is meant to give you."
     }
   },
   {
@@ -119,7 +123,9 @@
       "date": "2025-02-08",
       "image_url": "images/news-thermal.jpg",
       "read_time": "5 min read",
-      "author": "Tunde Okafor, Retreat Designer"
+      "author": "Tunde Okafor, Retreat Designer",
+      "slug": "thermal-springs",
+      "body": "Hot water has drawn travellers for centuries, and the best springs pair a soak with somewhere genuinely quiet to stay. The Blue Lagoon in Iceland and the onsen towns of Japan sit at opposite ends of the spectrum, but both understand the same idea: warm water, still air, nowhere to be.\n\nThe key is choosing a spring that matches the pace you want. Busy lagoons near airports are easy but rarely restful. Smaller onsen towns, where the bath is part of daily life rather than a day trip, tend to slow you down more completely.\n\nBuild a restful week around two or three soaks rather than a sprint between them. Pair each with a long meal and an early night, and the benefit compounds in a way a single visit never does."
     }
   },
   {
@@ -132,7 +138,9 @@
       "date": "2025-02-02",
       "image_url": "images/news-sleep.jpg",
       "read_time": "7 min read",
-      "author": "Hannah Price, Retreat Designer"
+      "author": "Hannah Price, Retreat Designer",
+      "slug": "sleep-tourism",
+      "body": "Sleep tourism treats a full night of rest as the entire point of the trip. These stays use blackout rooms, cool temperatures, low or no Wi-Fi and sometimes a sleep coach to help guests reset habits they have been fighting for years.\n\nThe most effective retreats keep the days quiet and early, so the body can actually keep the new rhythm. A dark room is only half the answer. The other half is what happens between waking and sleeping.\n\nIt sounds extreme until you try it. Most guests report they have not slept that deeply in years, and the habit of an early night often outlasts the holiday itself."
     }
   },
   {
@@ -145,7 +153,9 @@
       "date": "2025-01-28",
       "image_url": "images/news-detox.jpg",
       "read_time": "4 min read",
-      "author": "Ravi Kapoor, Retreat Designer"
+      "author": "Ravi Kapoor, Retreat Designer",
+      "slug": "digital-detox",
+      "body": "The destinations that actually make you switch off have one thing in common: it is easier to leave the phone behind. Places with no signal, or a culture that treats the screen as rude, do the work for you so you do not have to rely on willpower.\n\nThe trick is to front-load the decision. Check in, put the phone in the safe or leave it in the room, and tell the people who matter that you will be offline. Once the first evening passes without it, the habit loosens quickly.\n\nMost people find the first day uncomfortable and the third day freeing. By the end of a week, going back to the phone feels like an interruption rather than a relief, which is usually the sign that the trip worked."
     }
   },
   {

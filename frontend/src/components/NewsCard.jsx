@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 
 function formatDate(iso) {
@@ -11,17 +12,21 @@ function formatDate(iso) {
 }
 
 export default function NewsCard({ article }) {
+  const to = `/travel-news/${article.slug || article.id}`
+
   return (
     <article className="news-card reveal">
       {article.image_url && (
-        <div className="news-card__media">
+        <Link className="news-card__media" to={to} aria-hidden="true" tabIndex={-1}>
           <img src={article.image_url} alt="" loading="lazy" />
-        </div>
+        </Link>
       )}
 
       <div className="news-card__content">
         <span className="tag">{article.category}</span>
-        <h3 className="news-card__title">{article.title}</h3>
+        <h3 className="news-card__title">
+          <Link to={to}>{article.title}</Link>
+        </h3>
         <p className="news-card__excerpt">{article.excerpt}</p>
 
         <div className="news-card__meta">
@@ -32,12 +37,10 @@ export default function NewsCard({ article }) {
 
         <div className="news-card__footer">
           <span className="news-card__author">{article.author}</span>
-          {/* Article detail pages are not part of this build; the link is kept as
-              the spec requires the "Read the briefing" affordance. */}
-          <a className="link-more" href="#top" onClick={(e) => e.preventDefault()}>
+          <Link className="link-more" to={to}>
             Read the briefing
             <Icon name="arrowRight" size={16} />
-          </a>
+          </Link>
         </div>
       </div>
     </article>
