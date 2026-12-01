@@ -46,6 +46,11 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
+        <div
+          className="hero__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: "url(images/hero.svg)" }}
+        />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container">
           <div className="hero__copy">

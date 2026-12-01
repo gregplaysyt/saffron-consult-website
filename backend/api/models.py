@@ -29,6 +29,7 @@ class NewsArticle(models.Model):
     date = models.DateField()
     read_time = models.CharField(max_length=50)
     author = models.CharField(max_length=200)
+    image_url = models.URLField(blank=True)
 
     def __str__(self):
         return self.title
@@ -52,6 +53,7 @@ class TeamMember(models.Model):
     focus = models.CharField(max_length=255)
     languages = models.CharField(max_length=255)
     initials = models.CharField(max_length=10)
+    avatar_url = models.URLField(blank=True)
 
     def __str__(self):
         return self.name

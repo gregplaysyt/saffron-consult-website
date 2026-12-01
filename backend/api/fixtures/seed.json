@@ -91,6 +91,7 @@
       "title": "Quiet travel: why do-nothing holidays are now the fastest-growing trip",
       "excerpt": "More travellers are booking to rest rather than to see. We look at what a slow itinerary actually contains, and how to make space for it.",
       "date": "2025-02-18",
+      "image_url": "images/news-quiet.svg",
       "read_time": "6 min read",
       "author": "Nadia Aziz, Senior Retreat Designer"
     }
@@ -103,6 +104,7 @@
       "title": "Forest bathing and slow mornings: the rituals now built into itineraries",
       "excerpt": "Guided nature walks, long breakfasts and unplanned afternoons are moving from the spa brochure into the main plan.",
       "date": "2025-02-12",
+      "image_url": "images/news-forest.svg",
       "read_time": "4 min read",
       "author": "Nadia Aziz, Senior Retreat Designer"
     }
@@ -115,6 +117,7 @@
       "title": "Thermal springs worth the journey, from Iceland to Japan",
       "excerpt": "Hot water has drawn travellers for centuries. We pick the lagoons and onsen that pair best with a truly restful week.",
       "date": "2025-02-08",
+      "image_url": "images/news-thermal.svg",
       "read_time": "5 min read",
       "author": "Tunde Okafor, Retreat Designer"
     }
@@ -127,6 +130,7 @@
       "title": "Sleep tourism: the retreats designed around a full night of rest",
       "excerpt": "From blackout rooms to sleep coaches, some stays now treat deep rest as the whole point of the trip.",
       "date": "2025-02-02",
+      "image_url": "images/news-sleep.svg",
       "read_time": "7 min read",
       "author": "Hannah Price, Retreat Designer"
     }
@@ -139,6 +143,7 @@
       "title": "The destinations that actually make you switch off",
       "excerpt": "No signal, no screens, no guilt. These are the places where leaving your phone in the room finally feels natural.",
       "date": "2025-01-28",
+      "image_url": "images/news-detox.svg",
       "read_time": "4 min read",
       "author": "Ravi Kapoor, Retreat Designer"
     }
@@ -211,7 +216,8 @@
       "role": "Senior Retreat Designer",
       "focus": "Spa and thermal escapes, Europe and Middle East",
       "languages": "English, Arabic, French",
-      "initials": "NA"
+      "initials": "NA",
+      "avatar_url": "images/team-nadia.svg"
     }
   },
   {
@@ -222,7 +228,8 @@
       "role": "Retreat Designer",
       "focus": "West Africa, beach and slow travel",
       "languages": "English, Yoruba",
-      "initials": "TO"
+      "initials": "TO",
+      "avatar_url": "images/team-tunde.svg"
     }
   },
   {
@@ -233,7 +240,8 @@
       "role": "Retreat Designer",
       "focus": "Bali, India and yoga retreats",
       "languages": "English, Japanese",
-      "initials": "HP"
+      "initials": "HP",
+      "avatar_url": "images/team-hannah.svg"
     }
   },
   {
@@ -244,7 +252,8 @@
       "role": "Retreat Designer",
       "focus": "Kerala, ayurveda and solo rest",
       "languages": "English, Hindi",
-      "initials": "RK"
+      "initials": "RK",
+      "avatar_url": "images/team-ravi.svg"
     }
   }
 ]

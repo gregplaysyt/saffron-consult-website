@@ -15,7 +15,7 @@ class DestinationSerializer(serializers.ModelSerializer):
 class NewsArticleSerializer(serializers.ModelSerializer):
     class Meta:
         model = NewsArticle
-        fields = ['id', 'category', 'title', 'excerpt', 'date', 'read_time', 'author']
+        fields = ['id', 'category', 'title', 'excerpt', 'date', 'read_time', 'author', 'image_url']
 
 
 class ForumThreadSerializer(serializers.ModelSerializer):
@@ -30,7 +30,7 @@ class ForumThreadSerializer(serializers.ModelSerializer):
 class TeamMemberSerializer(serializers.ModelSerializer):
     class Meta:
         model = TeamMember
-        fields = ['id', 'name', 'role', 'focus', 'languages', 'initials']
+        fields = ['id', 'name', 'role', 'focus', 'languages', 'initials', 'avatar_url']
 
 
 class EnquirySerializer(serializers.ModelSerializer):

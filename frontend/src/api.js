@@ -81,6 +81,7 @@ const FALLBACK_NEWS = [
     excerpt:
       'More travellers are booking to rest rather than to see. We look at what a slow itinerary actually contains, and how to make space for it.',
     date: '2025-02-18',
+    image_url: 'images/news-quiet.svg',
     read_time: '6 min read',
     author: 'Nadia Aziz, Senior Retreat Designer',
   },
@@ -91,6 +92,7 @@ const FALLBACK_NEWS = [
     excerpt:
       'Guided nature walks, long breakfasts and unplanned afternoons are moving from the spa brochure into the main plan.',
     date: '2025-02-12',
+    image_url: 'images/news-forest.svg',
     read_time: '4 min read',
     author: 'Nadia Aziz, Senior Retreat Designer',
   },
@@ -101,6 +103,7 @@ const FALLBACK_NEWS = [
     excerpt:
       'Hot water has drawn travellers for centuries. We pick the lagoons and onsen that pair best with a truly restful week.',
     date: '2025-02-08',
+    image_url: 'images/news-thermal.svg',
     read_time: '5 min read',
     author: 'Tunde Okafor, Retreat Designer',
   },
@@ -111,6 +114,7 @@ const FALLBACK_NEWS = [
     excerpt:
       'From blackout rooms to sleep coaches, some stays now treat deep rest as the whole point of the trip.',
     date: '2025-02-02',
+    image_url: 'images/news-sleep.svg',
     read_time: '7 min read',
     author: 'Hannah Price, Retreat Designer',
   },
@@ -121,6 +125,7 @@ const FALLBACK_NEWS = [
     excerpt:
       'No signal, no screens, no guilt. These are the places where leaving your phone in the room finally feels natural.',
     date: '2025-01-28',
+    image_url: 'images/news-detox.svg',
     read_time: '4 min read',
     author: 'Ravi Kapoor, Retreat Designer',
   },
@@ -189,6 +194,7 @@ const FALLBACK_TEAM = [
     focus: 'Spa and thermal escapes, Europe and Middle East',
     languages: 'English, Arabic, French',
     initials: 'NA',
+    avatar_url: 'images/team-nadia.svg',
   },
   {
     id: 2,
@@ -197,6 +203,7 @@ const FALLBACK_TEAM = [
     focus: 'West Africa, beach and slow travel',
     languages: 'English, Yoruba',
     initials: 'TO',
+    avatar_url: 'images/team-tunde.svg',
   },
   {
     id: 3,
@@ -205,6 +212,7 @@ const FALLBACK_TEAM = [
     focus: 'Bali, India and yoga retreats',
     languages: 'English, Japanese',
     initials: 'HP',
+    avatar_url: 'images/team-hannah.svg',
   },
   {
     id: 4,
@@ -213,6 +221,7 @@ const FALLBACK_TEAM = [
     focus: 'Kerala, ayurveda and solo rest',
     languages: 'English, Hindi',
     initials: 'RK',
+    avatar_url: 'images/team-ravi.svg',
   },
 ]
 
