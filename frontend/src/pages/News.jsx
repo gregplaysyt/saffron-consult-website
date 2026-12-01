@@ -18,6 +18,11 @@ export default function News() {
   return (
     <>
       <section className="page-header">
+        <div
+          className="page-header__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: 'url(images/hero-journal.svg)' }}
+        />
         <div className="container">
           <p className="eyebrow">Journal</p>
           <h1>Wellness travel, explained by the people who plan it.</h1>

@@ -20,6 +20,11 @@ export default function Destinations() {
   return (
     <>
       <section className="page-header">
+        <div
+          className="page-header__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: 'url(images/hero-destinations.svg)' }}
+        />
         <div className="container">
           <p className="eyebrow">Destinations</p>
           <h1>Places that make you breathe out when you arrive.</h1>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2A5A"/>
+      <stop offset="0.6" stop-color="#6A7E9E"/>
+      <stop offset="1" stop-color="#C3D2DD"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8B98A"/>
+      <stop offset="1" stop-color="#8F6A3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="180" r="130" fill="#F6B26B" opacity="0.7"/>
+  <path d="M0 430 C 400 380, 800 470, 1200 430 C 1420 406, 1520 430, 1600 420 L1600 600 L0 600 Z" fill="url(#sand)" opacity="0.9"/>
+  <path d="M0 480 C 360 450, 720 510, 1080 480 C 1360 456, 1500 490, 1600 480 L1600 600 L0 600 Z" fill="#8F6A3D" opacity="0.7"/>
+  <g stroke="#6F4A26" stroke-opacity="0.3" stroke-width="2">
+    <path d="M120 460 C 200 452, 280 460, 360 456"/>
+    <path d="M900 470 C 980 462, 1060 470, 1140 466"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.5">
+    <circle cx="600" cy="130" r="3"/>
+    <circle cx="760" cy="100" r="2.5"/>
+    <circle cx="940" cy="160" r="3"/>
+  </g>
+</svg>

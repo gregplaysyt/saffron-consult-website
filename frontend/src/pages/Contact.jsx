@@ -63,6 +63,11 @@ export default function Contact() {
   return (
     <>
       <section className="page-header">
+        <div
+          className="page-header__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: 'url(images/hero-contact.svg)' }}
+        />
         <div className="container">
           <p className="eyebrow">Contact</p>
           <h1>Tell us how you want to feel.</h1>

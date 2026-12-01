@@ -30,6 +30,11 @@ export default function About() {
   return (
     <>
       <section className="page-header">
+        <div
+          className="page-header__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: 'url(images/hero-about.svg)' }}
+        />
         <div className="container">
           <p className="eyebrow">About Saffron</p>
           <h1>A small team that plans rest as carefully as others plan adventure.</h1>

@@ -35,6 +35,11 @@ export default function Forum() {
   return (
     <>
       <section className="page-header">
+        <div
+          className="page-header__bg"
+          aria-hidden="true"
+          style={{ backgroundImage: 'url(images/hero-community.svg)' }}
+        />
         <div className="container">
           <p className="eyebrow">Community</p>
           <h1>Ask people who have actually rested there.</h1>
