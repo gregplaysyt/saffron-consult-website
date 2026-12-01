@@ -21,7 +21,7 @@ export default function News() {
         <div
           className="page-header__bg"
           aria-hidden="true"
-          style={{ backgroundImage: 'url(images/hero-journal.svg)' }}
+          style={{ backgroundImage: 'url(images/hero-journal.jpg)' }}
         />
         <div className="container">
           <p className="eyebrow">Journal</p>

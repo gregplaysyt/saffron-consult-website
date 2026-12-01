@@ -49,7 +49,7 @@ export default function Home() {
         <div
           className="hero__bg"
           aria-hidden="true"
-          style={{ backgroundImage: "url(images/hero.svg)" }}
+          style={{ backgroundImage: "url(images/hero.jpg)" }}
         />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container">

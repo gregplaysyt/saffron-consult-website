@@ -38,7 +38,7 @@ export default function Forum() {
         <div
           className="page-header__bg"
           aria-hidden="true"
-          style={{ backgroundImage: 'url(images/hero-community.svg)' }}
+          style={{ backgroundImage: 'url(images/hero-community.jpg)' }}
         />
         <div className="container">
           <p className="eyebrow">Community</p>

@@ -23,7 +23,7 @@ export default function Destinations() {
         <div
           className="page-header__bg"
           aria-hidden="true"
-          style={{ backgroundImage: 'url(images/hero-destinations.svg)' }}
+          style={{ backgroundImage: 'url(images/hero-destinations.jpg)' }}
         />
         <div className="container">
           <p className="eyebrow">Destinations</p>

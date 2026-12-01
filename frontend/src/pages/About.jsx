@@ -33,7 +33,7 @@ export default function About() {
         <div
           className="page-header__bg"
           aria-hidden="true"
-          style={{ backgroundImage: 'url(images/hero-about.svg)' }}
+          style={{ backgroundImage: 'url(images/hero-about.jpg)' }}
         />
         <div className="container">
           <p className="eyebrow">About Saffron</p>
