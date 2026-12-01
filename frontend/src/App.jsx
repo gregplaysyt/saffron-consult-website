@@ -8,6 +8,7 @@ import News from './pages/News.jsx'
 import Forum from './pages/Forum.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import { initReveal } from './reveal.js'
 
 // On navigation, scroll to the top of the page, or to a #hash target when one
 // is present (used by the "Services" nav link, which points at the Home
@@ -30,6 +31,10 @@ function ScrollManager() {
 }
 
 export default function App() {
+  useEffect(() => {
+    initReveal()
+  }, [])
+
   return (
     <>
       <ScrollManager />

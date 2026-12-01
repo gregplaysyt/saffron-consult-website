@@ -5,9 +5,9 @@ import Icon from './Icon.jsx'
 // pages pass their own heading/body and drop the optional bits.
 export default function CtaBand({
   eyebrow = 'Start here',
-  heading = 'Tell us where you are going. We will demystify the rest.',
-  body = 'A 30-minute consultation is free, and you leave it with a route outline whether or not you book.',
-  primaryLabel = 'Book a consultation',
+  heading = 'Tell us how you want to feel when you get home.',
+  body = 'A 30-minute consultation is free, and you leave with a shortlist of retreats whether or not you book.',
+  primaryLabel = 'Plan a retreat',
   primaryTo = '/contact',
   secondaryLabel = 'Or call 0703 839 2522',
   secondaryHref = 'tel:07038392522',
@@ -15,7 +15,7 @@ export default function CtaBand({
   return (
     <section className="section section--white">
       <div className="container">
-        <div className="cta-band">
+        <div className="cta-band reveal">
           <div className="cta-band__copy">
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <h2>{heading}</h2>

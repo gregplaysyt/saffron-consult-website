@@ -22,10 +22,10 @@ export default function Destinations() {
       <section className="page-header">
         <div className="container">
           <p className="eyebrow">Destinations</p>
-          <h1>Places we know well, and where we would send you first.</h1>
+          <h1>Places that make you breathe out when you arrive.</h1>
           <p className="sub">
-            Every itinerary below is one we have run ourselves. Choose a starting point and your
-            consultant will shape it around your dates, your pace and your budget.
+            Every retreat below is one we have rested in ourselves. Choose a starting point and
+            your designer will shape it around your dates, your pace and your budget.
           </p>
         </div>
       </section>

@@ -19,10 +19,10 @@ export default function News() {
     <>
       <section className="page-header">
         <div className="container">
-          <p className="eyebrow">Newsroom</p>
-          <h1>Travel news, explained by the people who book it.</h1>
+          <p className="eyebrow">Journal</p>
+          <h1>Wellness travel, explained by the people who plan it.</h1>
           <p className="sub">
-            Border rules, airline policy and rail changes, read and summarised by our consultants.
+            New retreats, spa trends and slow-travel ideas, read and summarised by our designers.
             What it actually means for a trip you are planning.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function News() {
           <div className="digest-strip">
             <div className="digest-strip__copy">
               <h2>Weekly digest</h2>
-              <p>Every Thursday, three updates that affect real itineraries. No noise.</p>
+              <p>Every Thursday, three ideas that make real trips more restful. No noise.</p>
             </div>
 
             {subscribed ? (

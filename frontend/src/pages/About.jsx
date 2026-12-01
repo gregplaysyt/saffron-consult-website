@@ -7,16 +7,16 @@ import SectionHeading from '../components/SectionHeading.jsx'
 
 const HOW_WE_WORK = [
   {
-    title: 'One consultant, start to finish',
-    body: 'The person who takes your first call plans the route, checks the paperwork and answers the phone while you are away. No handovers.',
+    title: 'One designer, start to finish',
+    body: 'The person who takes your first call plans the retreat, books the spa and answers the phone while you are away. No handovers.',
   },
   {
-    title: 'Paperwork before it is urgent',
-    body: 'Visas and entry rules are checked against your passport at the outline stage, not three weeks before departure.',
+    title: 'Rest is scheduled, not hoped for',
+    body: 'Spa time, quiet mornings and free afternoons are written into the plan, not squeezed in around everything else.',
   },
   {
-    title: 'We say no when a trip does not work',
-    body: 'If the season, the budget or the pace is wrong, we say so and propose something else. A bad itinerary costs us both.',
+    title: 'We say no when a retreat will not relax you',
+    body: 'If the season, the pace or the place is wrong, we say so and propose something else. A rushed retreat helps no one.',
   },
 ]
 
@@ -31,14 +31,14 @@ export default function About() {
     <>
       <section className="page-header">
         <div className="container">
-          <p className="eyebrow">About Saffron Consult</p>
-          <h1>A small consultancy that would rather over-plan than improvise.</h1>
+          <p className="eyebrow">About Saffron</p>
+          <h1>A small team that plans rest as carefully as others plan adventure.</h1>
         </div>
       </section>
 
       <section className="section section--white">
         <div className="container">
-          <div className="stats-strip stats-strip--about">
+          <div className="stats-strip stats-strip--about reveal">
             <Stat value="14" label="years" />
             <Stat value="38" label="countries" />
             <Stat value="4.9/5" label="rating" />
@@ -51,7 +51,7 @@ export default function About() {
           <SectionHeading eyebrow="How we work" title="Three things we do differently." />
           <div className="grid grid-3">
             {HOW_WE_WORK.map((item, index) => (
-              <article className="how-card card" key={item.title}>
+              <article className="how-card card reveal" key={item.title}>
                 <span className="how-card__number">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
@@ -65,8 +65,8 @@ export default function About() {
         <div className="container">
           <SectionHeading
             eyebrow="The team"
-            title="Four consultants, one shared map."
-            intro="Between us we have lived in six of the countries we sell and travelled most of the rest."
+            title="Four designers, one shared idea of rest."
+            intro="Between us we have rested in most of the places we sell, and tested the rest."
           />
           <div className="grid grid-4">
             {team.map((member) => (

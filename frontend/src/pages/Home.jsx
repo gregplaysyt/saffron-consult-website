@@ -6,21 +6,21 @@ import DestinationCard from '../components/DestinationCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import Icon from '../components/Icon.jsx'
 
-const SERVICES = [
+const RETREATS = [
   {
-    icon: 'compass',
-    title: 'Trip planning',
-    body: 'Route design built around how long you can travel and what you actually want to see.',
+    icon: 'leaf',
+    title: 'Yoga and meditation retreats',
+    body: 'Teacher-led weeks and quiet hideaways chosen for calm, not crowds.',
   },
   {
-    icon: 'document',
-    title: 'Visas and paperwork',
-    body: 'Entry requirements, application timelines and document checks, handled before they become urgent.',
+    icon: 'drop',
+    title: 'Spa and thermal getaways',
+    body: 'Hot springs, hammams and resort spas, with the treatment time already built in.',
   },
   {
-    icon: 'users',
-    title: 'Groups and business travel',
-    body: 'Family groups, school trips and small teams, with one point of contact and one clear itinerary per traveller.',
+    icon: 'moon',
+    title: 'Rest and digital detox',
+    body: 'Slow itineraries with long mornings, quiet stays and no packed schedules.',
   },
 ]
 
@@ -46,18 +46,22 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
+        <div className="hero__glow" aria-hidden="true" />
         <div className="container">
           <div className="hero__copy">
-            <p className="eyebrow">Saffron Consult</p>
-            <h1>Travel that is planned with care, not chance.</h1>
-            <p className="hero__body">
-              We are an independent travel consultancy. Tell us where you want to go and our
-              consultants handle the route, the paperwork and the details in between, so the
-              journey is ready before you leave.
+            <p className="eyebrow hero__rise" style={{ '--d': '0ms' }}>
+              Saffron
             </p>
-            <div className="hero__actions">
+            <h1 className="hero__rise" style={{ '--d': '90ms' }}>
+              Travel that helps you slow down, not speed up.
+            </h1>
+            <p className="hero__body hero__rise" style={{ '--d': '180ms' }}>
+              We plan wellness retreats and restorative escapes - spa stays, yoga weeks, thermal
+              baths and quiet places - so you come home rested instead of tired.
+            </p>
+            <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
               <Link to="/contact" className="btn btn--primary">
-                Plan my trip
+                Plan my retreat
                 <Icon name="arrowRight" size={18} />
               </Link>
               <Link to="/destinations" className="btn btn--ghost">
@@ -66,14 +70,14 @@ export default function Home() {
             </div>
           </div>
 
-          <form className="enquiry-bar" onSubmit={handleEnquirySubmit}>
+          <form className="enquiry-bar hero__rise" style={{ '--d': '360ms' }} onSubmit={handleEnquirySubmit}>
             <div className="enquiry-bar__field">
               <label htmlFor="enq-destination">Destination</label>
               <input
                 id="enq-destination"
                 name="destination"
                 type="text"
-                placeholder="Where would you like to go?"
+                placeholder="Where would you like to rest?"
               />
             </div>
             <div className="enquiry-bar__field">
@@ -85,23 +89,23 @@ export default function Home() {
               <input id="enq-travellers" name="travellers" type="text" placeholder="2 adults" />
             </div>
             <button type="submit" className="btn btn--primary">
-              Start enquiry
+              Start planning
             </button>
           </form>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="section section--white" id="services">
+      {/* Retreat styles */}
+      <section className="section section--white" id="retreats">
         <div className="container">
           <SectionHeading
-            eyebrow="Consultancy services"
-            title="Everything between the idea and the departure gate."
-            intro="One consultant stays with your itinerary from the first call to the return flight, so you never repeat yourself."
+            eyebrow="What we plan"
+            title="Retreats that put rest back in the plan."
+            intro="One designer stays with your retreat from the first call to the flight home, so you never repeat yourself."
           />
           <div className="grid grid-3">
-            {SERVICES.map((service) => (
-              <article className="service-card card" key={service.title}>
+            {RETREATS.map((service) => (
+              <article className="service-card card reveal" key={service.title}>
                 <span className="icon-tile">
                   <Icon name={service.icon} size={22} />
                 </span>
@@ -122,7 +126,7 @@ export default function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="Destinations"
-            title="Itineraries we know street by street."
+            title="Places we would send you to breathe."
             action={
               <Link to="/destinations" className="btn btn--navy">
                 View all destinations

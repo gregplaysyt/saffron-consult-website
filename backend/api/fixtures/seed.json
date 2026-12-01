@@ -3,152 +3,152 @@
     "model": "api.destination",
     "pk": 1,
     "fields": {
-      "name": "Kyoto and Nara",
-      "country": "Japan",
-      "nights": "10 nights",
-      "price": "from \u20a66,800,000",
+      "name": "Ubud, Bali",
+      "country": "Indonesia",
+      "nights": "7 nights",
+      "price": "from \u20a64,900,000",
       "region": "Asia",
-      "image_url": "",
-      "slug": "kyoto-and-nara",
-      "description": ""
+      "image_url": "images/ubud.svg",
+      "slug": "ubud-bali",
+      "description": "Jungle hideaways, rice-terrace walks and morning yoga above the treetops."
     }
   },
   {
     "model": "api.destination",
     "pk": 2,
     "fields": {
-      "name": "Marrakech to the Atlas",
-      "country": "Morocco",
+      "name": "Kerala backwaters",
+      "country": "India",
       "nights": "6 nights",
-      "price": "from \u20a63,100,000",
-      "region": "Africa",
-      "image_url": "",
-      "slug": "marrakech-to-the-atlas",
-      "description": ""
+      "price": "from \u20a63,400,000",
+      "region": "Asia",
+      "image_url": "images/kerala.svg",
+      "slug": "kerala-backwaters",
+      "description": "Ayurveda, houseboat mornings and the slowest waters you will ever drift on."
     }
   },
   {
     "model": "api.destination",
     "pk": 3,
     "fields": {
-      "name": "Lisbon and the Alentejo",
-      "country": "Portugal",
+      "name": "Santorini",
+      "country": "Greece",
       "nights": "5 nights",
-      "price": "from \u20a62,350,000",
+      "price": "from \u20a62,700,000",
       "region": "Europe",
-      "image_url": "",
-      "slug": "lisbon-and-the-alentejo",
-      "description": ""
+      "image_url": "images/santorini.svg",
+      "slug": "santorini",
+      "description": "Cliff-top sunsets, volcanic hot springs and long lunches with the sea below."
     }
   },
   {
     "model": "api.destination",
     "pk": 4,
     "fields": {
-      "name": "Cape Town and the Winelands",
-      "country": "South Africa",
-      "nights": "9 nights",
-      "price": "from \u20a65,650,000",
-      "region": "Africa",
-      "image_url": "",
-      "slug": "cape-town-and-the-winelands",
-      "description": ""
+      "name": "Blue Lagoon",
+      "country": "Iceland",
+      "nights": "4 nights",
+      "price": "from \u20a63,100,000",
+      "region": "Europe",
+      "image_url": "images/iceland.svg",
+      "slug": "blue-lagoon",
+      "description": "Geothermal lagoons, saunas and northern-light skies far from the rush."
     }
   },
   {
     "model": "api.destination",
     "pk": 5,
     "fields": {
-      "name": "Rajasthan by rail",
-      "country": "India",
-      "nights": "12 nights",
-      "price": "from \u20a66,000,000",
-      "region": "Asia",
-      "image_url": "",
-      "slug": "rajasthan-by-rail",
-      "description": ""
+      "name": "Sedona",
+      "country": "United States",
+      "nights": "5 nights",
+      "price": "from \u20a63,900,000",
+      "region": "Americas",
+      "image_url": "images/sedona.svg",
+      "slug": "sedona",
+      "description": "Red-rock calm, spa days and the kind of desert silence that resets you."
     }
   },
   {
     "model": "api.destination",
     "pk": 6,
     "fields": {
-      "name": "Ring Road drive",
-      "country": "Iceland",
-      "nights": "7 nights",
-      "price": "from \u20a64,300,000",
-      "region": "Europe",
-      "image_url": "",
-      "slug": "ring-road-drive",
-      "description": ""
+      "name": "Marrakech hammams",
+      "country": "Morocco",
+      "nights": "5 nights",
+      "price": "from \u20a62,200,000",
+      "region": "Africa",
+      "image_url": "images/marrakech.svg",
+      "slug": "marrakech-hammams",
+      "description": "Riad gardens, hammam rituals and rooftop evenings that slow the clock."
     }
   },
   {
     "model": "api.newsarticle",
     "pk": 1,
     "fields": {
-      "category": "Border rules",
-      "title": "The EU entry and exit system: what changes at the border, and when",
-      "excerpt": "Biometric registration starts at the first crossing, not at the embassy. We walk through what travellers should expect at the desk and which documents still matter.",
+      "category": "Wellness trends",
+      "title": "Quiet travel: why do-nothing holidays are now the fastest-growing trip",
+      "excerpt": "More travellers are booking to rest rather than to see. We look at what a slow itinerary actually contains, and how to make space for it.",
       "date": "2025-02-18",
       "read_time": "6 min read",
-      "author": "Nadia Aziz, Senior Consultant"
+      "author": "Nadia Aziz, Senior Retreat Designer"
     }
   },
   {
     "model": "api.newsarticle",
     "pk": 2,
     "fields": {
-      "category": "Visas",
-      "title": "Visa-free to e-visa: the countries that quietly changed their rules",
-      "excerpt": "Three destinations in our programme moved from visa-free to e-visa this year. Here is the paperwork that now has to happen before you fly.",
+      "category": "Retreats",
+      "title": "Forest bathing and slow mornings: the rituals now built into itineraries",
+      "excerpt": "Guided nature walks, long breakfasts and unplanned afternoons are moving from the spa brochure into the main plan.",
       "date": "2025-02-12",
       "read_time": "4 min read",
-      "author": "Nadia Aziz, Senior Consultant"
+      "author": "Nadia Aziz, Senior Retreat Designer"
     }
   },
   {
     "model": "api.newsarticle",
     "pk": 3,
     "fields": {
-      "category": "Air travel",
-      "title": "Why airlines want your passport details before you confirm a booking",
-      "excerpt": "Advance passenger information is being collected earlier. It is not a problem, as long as the name on the ticket matches the passport exactly.",
+      "category": "Spa",
+      "title": "Thermal springs worth the journey, from Iceland to Japan",
+      "excerpt": "Hot water has drawn travellers for centuries. We pick the lagoons and onsen that pair best with a truly restful week.",
       "date": "2025-02-08",
       "read_time": "5 min read",
-      "author": "Tunde Okafor, Consultant"
+      "author": "Tunde Okafor, Retreat Designer"
     }
   },
   {
     "model": "api.newsarticle",
     "pk": 4,
     "fields": {
-      "category": "Rail",
-      "title": "The night trains that now replace a short-haul flight across Europe",
-      "excerpt": "Sleeper services have returned on six corridors we book often. We compare them with the short-haul flights they are replacing.",
+      "category": "Sleep",
+      "title": "Sleep tourism: the retreats designed around a full night of rest",
+      "excerpt": "From blackout rooms to sleep coaches, some stays now treat deep rest as the whole point of the trip.",
       "date": "2025-02-02",
       "read_time": "7 min read",
-      "author": "Hannah Price, Consultant"
+      "author": "Hannah Price, Retreat Designer"
     }
   },
   {
     "model": "api.newsarticle",
     "pk": 5,
     "fields": {
-      "category": "Insurance",
-      "title": "The policy exclusions that catch travellers out in monsoon season",
-      "excerpt": "Cancellation cover rarely includes weather that was forecast when you booked. Here is what to check before you pay a deposit.",
+      "category": "Digital detox",
+      "title": "The destinations that actually make you switch off",
+      "excerpt": "No signal, no screens, no guilt. These are the places where leaving your phone in the room finally feels natural.",
       "date": "2025-01-28",
       "read_time": "4 min read",
-      "author": "Ravi Kapoor, Consultant"
+      "author": "Ravi Kapoor, Retreat Designer"
     }
   },
   {
     "model": "api.forumthread",
     "pk": 1,
     "fields": {
-      "category": "Borders and visas",
-      "title": "Do I need a visa if I only change planes in Doha?",
+      "category": "Retreats",
+      "title": "Which is calmer for a first retreat, Bali or Kerala?",
       "author_name": "Jonas Dahl",
       "author_initials": "JD",
       "replies_count": 14,
@@ -159,8 +159,8 @@
     "model": "api.forumthread",
     "pk": 2,
     "fields": {
-      "category": "Families",
-      "title": "Two weeks in Portugal with a six-year-old: is the Alentejo too slow?",
+      "category": "Solo travel",
+      "title": "A week at a spa resort alone: is it strange or exactly the point?",
       "author_name": "Priya Thakur",
       "author_initials": "PT",
       "replies_count": 9,
@@ -171,8 +171,8 @@
     "model": "api.forumthread",
     "pk": 3,
     "fields": {
-      "category": "Itineraries",
-      "title": "Best month for Rajasthan without the 40-degree heat?",
+      "category": "Spa and wellness",
+      "title": "Best thermal baths in Europe without flying far?",
       "author_name": "Marcus Otieno",
       "author_initials": "MO",
       "replies_count": 21,
@@ -184,7 +184,7 @@
     "pk": 4,
     "fields": {
       "category": "Budget",
-      "title": "How much should we set aside for food in Japan for two weeks?",
+      "title": "How much should a yoga retreat realistically cost?",
       "author_name": "Elena Rossi",
       "author_initials": "ER",
       "replies_count": 12,
@@ -195,8 +195,8 @@
     "model": "api.forumthread",
     "pk": 5,
     "fields": {
-      "category": "Gear",
-      "title": "Carry-on only for a three-week trip: is it actually doable?",
+      "category": "Digital detox",
+      "title": "How do you actually switch off your phone on a digital detox?",
       "author_name": "Sam Whitfield",
       "author_initials": "SW",
       "replies_count": 18,
@@ -208,8 +208,8 @@
     "pk": 1,
     "fields": {
       "name": "Nadia Aziz",
-      "role": "Senior Consultant",
-      "focus": "Borders, North Africa, Middle East",
+      "role": "Senior Retreat Designer",
+      "focus": "Spa and thermal escapes, Europe and Middle East",
       "languages": "English, Arabic, French",
       "initials": "NA"
     }
@@ -219,8 +219,8 @@
     "pk": 2,
     "fields": {
       "name": "Tunde Okafor",
-      "role": "Consultant",
-      "focus": "West and Southern Africa",
+      "role": "Retreat Designer",
+      "focus": "West Africa, beach and slow travel",
       "languages": "English, Yoruba",
       "initials": "TO"
     }
@@ -230,8 +230,8 @@
     "pk": 3,
     "fields": {
       "name": "Hannah Price",
-      "role": "Consultant",
-      "focus": "Japan, Iberia, rail in Europe",
+      "role": "Retreat Designer",
+      "focus": "Bali, India and yoga retreats",
       "languages": "English, Japanese",
       "initials": "HP"
     }
@@ -241,8 +241,8 @@
     "pk": 4,
     "fields": {
       "name": "Ravi Kapoor",
-      "role": "Consultant",
-      "focus": "South Asia, family travel",
+      "role": "Retreat Designer",
+      "focus": "Kerala, ayurveda and solo rest",
       "languages": "English, Hindi",
       "initials": "RK"
     }

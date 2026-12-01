@@ -14,7 +14,7 @@ export default function DestinationCard({ destination }) {
   const gradient = REGION_GRADIENTS[destination.region] || REGION_GRADIENTS.Europe
 
   return (
-    <article className="dest-card">
+    <article className="dest-card reveal">
       <div
         className="dest-card__media"
         style={destination.image_url ? undefined : { background: gradient }}

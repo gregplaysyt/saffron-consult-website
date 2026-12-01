@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
+import logoWhite from '../assets/logo-white.png'
 
 const COLUMNS = [
   {
-    title: 'Consultancy',
+    title: 'Retreats',
     links: [
-      { label: 'Trip planning', href: '/#services' },
-      { label: 'Visas and paperwork', href: '/#services' },
-      { label: 'Groups and business', href: '/#services' },
-      { label: 'Honeymoons', href: '/#services' },
+      { label: 'Yoga and meditation', href: '/#retreats' },
+      { label: 'Spa and thermal', href: '/#retreats' },
+      { label: 'Rest and digital detox', href: '/#retreats' },
+      { label: 'Solo rest', href: '/#retreats' },
     ],
   },
   {
@@ -22,7 +23,7 @@ const COLUMNS = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Travel news', href: '/travel-news' },
+      { label: 'Journal', href: '/travel-news' },
       { label: 'Forum', href: '/forum' },
     ],
   },
@@ -35,12 +36,9 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <div className="footer__logo">
-              <span className="footer__mark" aria-hidden="true">S</span>
-              <span className="footer__wordmark">Saffron Consult</span>
+              <img className="footer__logo-img" src={logoWhite} alt="Saffron" />
             </div>
-            <p>
-              Independent travel consultancy working with travellers and small teams since 2011.
-            </p>
+            <p>Wellness travel and restorative retreats, planned with care since 2011.</p>
           </div>
 
           {COLUMNS.map((col) => (
@@ -62,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2025 Saffron Consult</span>
+          <span>© 2025 Saffron</span>
         </div>
       </div>
     </footer>

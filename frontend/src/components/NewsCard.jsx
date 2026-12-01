@@ -12,7 +12,7 @@ function formatDate(iso) {
 
 export default function NewsCard({ article }) {
   return (
-    <article className="news-card">
+    <article className="news-card reveal">
       <span className="tag">{article.category}</span>
       <h3 className="news-card__title">{article.title}</h3>
       <p className="news-card__excerpt">{article.excerpt}</p>

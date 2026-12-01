@@ -1,6 +1,6 @@
 export default function TeamCard({ member }) {
   return (
-    <article className="team-card card">
+    <article className="team-card card reveal">
       <div className="team-card__avatar" aria-hidden="true">
         {member.initials}
       </div>

@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import logoColor from '../assets/logo-color.png'
 
-// "Services" has no dedicated route: it points at the services section on the
+// "Retreats" has no dedicated route: it points at the retreats section on the
 // Home page, so it renders as a plain Link with a hash target rather than a
 // NavLink with an active state.
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Destinations', to: '/destinations' },
-  { label: 'Services', to: '/', hash: '#services' },
-  { label: 'Travel news', to: '/travel-news' },
+  { label: 'Retreats', to: '/', hash: '#retreats' },
+  { label: 'Journal', to: '/travel-news' },
   { label: 'Forum', to: '/forum' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
@@ -26,8 +27,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" onClick={close}>
-          <span className="nav__logo" aria-hidden="true">S</span>
-          <span>Saffron Consult</span>
+          <img className="nav__logo" src={logoColor} alt="Saffron" />
         </Link>
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
@@ -57,7 +57,7 @@ export default function Navbar() {
             )
           })}
           <Link to="/contact" className="btn btn--primary btn--sm nav__cta" onClick={close}>
-            Book a consultation
+            Plan a retreat
           </Link>
         </nav>
 

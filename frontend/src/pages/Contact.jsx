@@ -5,8 +5,8 @@ import Icon from '../components/Icon.jsx'
 
 const RESPONSE_CARDS = [
   { icon: 'mail', title: 'Enquiry by email', detail: 'same working day' },
-  { icon: 'compass', title: 'Route outline', detail: 'within 2 working days' },
-  { icon: 'document', title: 'Visa document check', detail: 'within 1 working day' },
+  { icon: 'heart', title: 'Retreat shortlist', detail: 'within 2 working days' },
+  { icon: 'drop', title: 'Spa booking check', detail: 'within 1 working day' },
 ]
 
 const INITIAL_FORM = {
@@ -65,10 +65,10 @@ export default function Contact() {
       <section className="page-header">
         <div className="container">
           <p className="eyebrow">Contact</p>
-          <h1>Start with a conversation.</h1>
+          <h1>Tell us how you want to feel.</h1>
           <p className="sub">
-            Tell our consultants where you would like to go and what matters to you. A 30-minute
-            call is free, and you leave it with a route outline whether or not you book.
+            Tell our designers how you want to feel when you get home. A 30-minute call is free,
+            and you leave it with a shortlist of retreats whether or not you book.
           </p>
         </div>
       </section>
@@ -77,7 +77,7 @@ export default function Contact() {
         <div className="container">
           <div className="grid grid-3">
             {RESPONSE_CARDS.map((card) => (
-              <article className="response-card card" key={card.title}>
+              <article className="response-card card reveal" key={card.title}>
                 <span className="icon-tile icon-tile--navy">
                   <Icon name={card.icon} size={22} />
                 </span>
@@ -87,8 +87,7 @@ export default function Contact() {
             ))}
           </div>
           <p className="response-note">
-            Booked clients reach their consultant on the emergency number in their itinerary, at
-            any hour.
+            Booked clients reach their designer on the number in their itinerary, at any hour.
           </p>
         </div>
       </section>
@@ -97,7 +96,7 @@ export default function Contact() {
         <div className="container">
           <div className="contact-grid">
             <div className="contact-form-wrap">
-              <h2>Tell us about your trip</h2>
+              <h2>Tell us about the rest you need</h2>
 
               {status === 'success' && (
                 <div className="notice notice--success" role="status">
@@ -143,7 +142,7 @@ export default function Contact() {
                     id="destination"
                     name="destination"
                     type="text"
-                    placeholder="Japan, late October, about 10 nights"
+                    placeholder="Ubud, a week, to truly switch off"
                     required
                     value={form.destination}
                     onChange={handleChange}
@@ -181,7 +180,7 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="Two adults, a slow pace, and we would rather take the train between cities than fly."
+                    placeholder="Two adults, a slow pace, and we would rather wake up without an alarm than see everything."
                     required
                     value={form.message}
                     onChange={handleChange}
@@ -195,8 +194,7 @@ export default function Contact() {
                     onChange={(e) => setConsent(e.target.checked)}
                   />
                   <span>
-                    Happy for Saffron Consult to reply by email. We never add you to a mailing
-                    list.
+                    Happy for Saffron to reply by email. We never add you to a mailing list.
                   </span>
                 </label>
 
@@ -212,7 +210,7 @@ export default function Contact() {
             </div>
 
             <aside className="office">
-              <h3>Saffron Consult office</h3>
+              <h3>Saffron office</h3>
               <ul>
                 <li>
                   <Icon name="location" size={18} />

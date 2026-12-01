@@ -4,7 +4,7 @@ import ThreadRow from '../components/ThreadRow.jsx'
 import Stat from '../components/Stat.jsx'
 import Icon from '../components/Icon.jsx'
 
-const CATEGORIES = ['All threads', 'Borders and visas', 'Itineraries', 'Budget', 'Families', 'Gear']
+const CATEGORIES = ['All threads', 'Retreats', 'Spa and wellness', 'Solo travel', 'Digital detox', 'Budget']
 
 function formatNumber(value) {
   return Number(value).toLocaleString('en-US')
@@ -37,10 +37,10 @@ export default function Forum() {
       <section className="page-header">
         <div className="container">
           <p className="eyebrow">Community</p>
-          <h1>Ask people who have actually been there.</h1>
+          <h1>Ask people who have actually rested there.</h1>
           <p className="sub">
-            Travellers and our consultants, answering each other. Border questions, routes,
-            budgets and the small things nobody puts in a guidebook.
+            Travellers and our designers, answering each other. Retreats, spa stays, budgets and
+            the small things nobody puts in a guidebook.
           </p>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function Forum() {
           </div>
 
           {stats && (
-            <div className="stats-strip">
+            <div className="stats-strip reveal">
               <Stat value={formatNumber(stats.members)} label="members" />
               <Stat value={formatNumber(stats.threads)} label="threads" />
               <Stat value={formatNumber(stats.replies_today)} label="replies today" />
