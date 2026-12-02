@@ -81,7 +81,7 @@ export default function Home() {
             </p>
             <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
               <a href="sanctuary/" className="btn btn--primary">
-                Plan my retreat
+                Enter the Sanctuary
                 <Icon name="arrowRight" size={18} />
               </a>
               <Link to="/destinations" className="btn btn--ghost">
