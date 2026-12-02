@@ -11,6 +11,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [transitioning, setTransitioning] = useState(false)
 
   useEffect(() => {
     const token = getStoredToken()
@@ -31,10 +32,18 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
+  // Keep the sign-in transition on screen for a beat, then let it fade out.
+  useEffect(() => {
+    if (!transitioning) return
+    const timer = setTimeout(() => setTransitioning(false), 1800)
+    return () => clearTimeout(timer)
+  }, [transitioning])
+
   const signIn = useCallback(async ({ email, password }) => {
     const data = await loginRequest({ email, password })
     setStoredToken(data.token)
     setUser(data.user)
+    setTransitioning(true)
     return data.user
   }, [])
 
@@ -42,6 +51,7 @@ export function AuthProvider({ children }) {
     const data = await registerRequest({ name, email, password })
     setStoredToken(data.token)
     setUser(data.user)
+    setTransitioning(true)
     return data.user
   }, [])
 
@@ -51,6 +61,7 @@ export function AuthProvider({ children }) {
     setStoredDemoUser(demoUser)
     seedDemoConversation()
     setUser(demoUser)
+    setTransitioning(true)
     return demoUser
   }, [])
 
@@ -61,7 +72,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, demoSignIn, signOut }}>
+    <AuthContext.Provider value={{ user, loading, transitioning, signIn, signUp, demoSignIn, signOut }}>
       {children}
     </AuthContext.Provider>
   )

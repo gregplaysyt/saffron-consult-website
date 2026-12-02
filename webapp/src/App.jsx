@@ -1,4 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './auth.jsx'
+import LoadingTransition from './components/LoadingTransition.jsx'
 import AppShell from './components/AppShell.jsx'
 import Welcome from './pages/Welcome.jsx'
 import Login from './pages/Login.jsx'
@@ -19,8 +21,10 @@ import WellnessPlan from './pages/WellnessPlan.jsx'
 import TripPortal from './pages/TripPortal.jsx'
 
 export default function App() {
+  const { transitioning } = useAuth()
   return (
-    <Routes>
+    <>
+      <Routes>
       {/* Intro + auth screens sit outside the sidebar. */}
       <Route path="/" element={<Welcome />} />
       <Route path="/login" element={<Login />} />
@@ -44,6 +48,8 @@ export default function App() {
         <Route path="/app/wellness" element={<WellnessPlan />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Route>
-    </Routes>
+      </Routes>
+      <LoadingTransition show={transitioning} />
+    </>
   )
 }
