@@ -1504,6 +1504,17 @@ ul {
   transition-delay: 320ms;
 }
 
+/* Mobile: cards slide in from the sides, alternating, for a livelier feel. */
+@media (max-width: 768px) {
+  .reveal--side {
+    transform: translateX(-64px);
+  }
+
+  .reveal--side:nth-child(even) {
+    transform: translateX(64px);
+  }
+}
+
 /* Hover lift and shadow on cards ---------------------------------------- */
 
 .dest-card:hover,
@@ -1548,6 +1559,7 @@ ul {
 /* Respect users who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
+  .reveal--side,
   .hero__rise,
   .page-header .eyebrow,
   .page-header h1,

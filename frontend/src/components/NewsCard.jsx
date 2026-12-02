@@ -15,7 +15,7 @@ export default function NewsCard({ article }) {
   const to = `/travel-news/${article.slug || article.id}`
 
   return (
-    <article className="news-card reveal">
+    <article className="news-card reveal reveal--side">
       {article.image_url && (
         <Link className="news-card__media" to={to} aria-hidden="true" tabIndex={-1}>
           <img src={article.image_url} alt="" loading="lazy" />

@@ -1,6 +1,6 @@
 export default function TeamCard({ member }) {
   return (
-    <article className="team-card card reveal">
+    <article className="team-card card reveal reveal--side">
       <div className="team-card__avatar" aria-hidden="true">
         {member.avatar_url ? (
           <img src={member.avatar_url} alt="" loading="lazy" />

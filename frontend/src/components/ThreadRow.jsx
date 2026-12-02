@@ -1,6 +1,6 @@
 export default function ThreadRow({ thread }) {
   return (
-    <article className="thread reveal">
+    <article className="thread reveal reveal--side">
       <div className="thread__avatar" aria-hidden="true">
         {thread.author_initials}
       </div>
