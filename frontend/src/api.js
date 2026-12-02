@@ -364,22 +364,32 @@ function firstError(data, fallback) {
 }
 
 export async function registerRequest({ name, email, password }) {
-  const res = await fetch(`${API_BASE}/auth/register/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, password }),
-  })
+  let res
+  try {
+    res = await fetch(`${API_BASE}/auth/register/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password }),
+    })
+  } catch {
+    throw new Error('The app server is not running right now. Try again later.')
+  }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(firstError(data, 'Could not create your account.'))
   return data
 }
 
 export async function loginRequest({ email, password }) {
-  const res = await fetch(`${API_BASE}/auth/login/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  })
+  let res
+  try {
+    res = await fetch(`${API_BASE}/auth/login/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+  } catch {
+    throw new Error('The app server is not running right now. Try again later.')
+  }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(firstError(data, 'Incorrect email or password.'))
   return data
