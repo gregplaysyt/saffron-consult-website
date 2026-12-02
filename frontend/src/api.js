@@ -467,7 +467,7 @@ const BOOKINGS_KEY = 'saffron_bookings'
 
 function readLocalBookings() {
   try {
-    return JSON.parse(sessionStorage.getItem(BOOKINGS_KEY)) || {}
+    return JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || {}
   } catch {
     return {}
   }
@@ -477,7 +477,7 @@ function writeLocalBooking(booking) {
   const map = readLocalBookings()
   map[booking.reference] = booking
   try {
-    sessionStorage.setItem(BOOKINGS_KEY, JSON.stringify(map))
+    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(map))
   } catch {
     // Storage unavailable (private mode); the returned value still works.
   }
@@ -612,7 +612,7 @@ const MESSAGES_KEY = 'saffron_messages'
 
 function readLocalMessages() {
   try {
-    return JSON.parse(sessionStorage.getItem(MESSAGES_KEY)) || {}
+    return JSON.parse(localStorage.getItem(MESSAGES_KEY)) || {}
   } catch {
     return {}
   }
@@ -623,7 +623,7 @@ function writeLocalMessage(reference, message) {
   if (!map[reference]) map[reference] = []
   map[reference].push(message)
   try {
-    sessionStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
+    localStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
   } catch {
     // Storage unavailable (private mode); the in-memory return still works.
   }
@@ -723,7 +723,7 @@ export function seedDemoConversation() {
     },
   ]
   try {
-    sessionStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
+    localStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
   } catch {
     // Storage unavailable; the seed still works for the current session.
   }

@@ -20,6 +20,7 @@ export function AuthProvider({ children }) {
     }
     // Demo mode needs no server: restore the saved demo traveller directly.
     if (token === DEMO_TOKEN) {
+      seedDemoConversation()
       setUser(getStoredDemoUser())
       setLoading(false)
       return
