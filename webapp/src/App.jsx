@@ -21,6 +21,7 @@ import Messages from './pages/Messages.jsx'
 import Conversation from './pages/Conversation.jsx'
 import WellnessPlan from './pages/WellnessPlan.jsx'
 import TripPortal from './pages/TripPortal.jsx'
+import Settings from './pages/Settings.jsx'
 
 export default function App() {
   const { transitioning } = useAuth()
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/app/messages" element={<Messages />} />
         <Route path="/app/messages/:reference" element={<Conversation />} />
         <Route path="/app/wellness" element={<WellnessPlan />} />
+        <Route path="/app/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Route>
       </Routes>

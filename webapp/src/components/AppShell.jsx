@@ -81,6 +81,10 @@ export default function AppShell() {
         </nav>
 
         <div className="sanctuary__foot">
+          <NavLink to="/app/settings" className="sanctuary__back">
+            <Icon name="settings" size={16} />
+            Settings
+          </NavLink>
           <a href="../" className="sanctuary__back">
             <Icon name="arrowLeft" size={16} />
             Back to website

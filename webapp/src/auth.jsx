@@ -65,6 +65,18 @@ export function AuthProvider({ children }) {
     return demoUser
   }, [])
 
+  const updateProfile = useCallback((patch) => {
+    setUser((prev) => {
+      if (!prev) return prev
+      const next = { ...prev, ...patch }
+      // Persist demo-profile changes so a refresh keeps the new name.
+      if (getStoredToken() === DEMO_TOKEN) {
+        setStoredDemoUser(next)
+      }
+      return next
+    })
+  }, [])
+
   const signOut = useCallback(() => {
     setStoredToken(null)
     setStoredDemoUser(null)
@@ -72,7 +84,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, transitioning, signIn, signUp, demoSignIn, signOut }}>
+    <AuthContext.Provider value={{ user, loading, transitioning, signIn, signUp, demoSignIn, signOut, updateProfile }}>
       {children}
     </AuthContext.Provider>
   )

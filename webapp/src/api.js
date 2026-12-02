@@ -409,6 +409,32 @@ export function setStoredDemoUser(user) {
   else localStorage.removeItem(DEMO_USER_KEY)
 }
 
+// Personalisation settings survive in localStorage so they work with no
+// backend (demo mode) and carry over between visits.
+const SETTINGS_KEY = 'saffron_settings'
+
+const DEFAULT_SETTINGS = {
+  phone: '',
+  activity: 'gentle',
+  diet: 'none',
+  contactTime: 'morning',
+  emailUpdates: true,
+  tripReminders: true,
+  offers: false,
+}
+
+export function getStoredSettings() {
+  try {
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }
+  } catch {
+    return { ...DEFAULT_SETTINGS }
+  }
+}
+
+export function setStoredSettings(settings) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+}
+
 // Turn a DRF error object into the first human-readable message.
 function firstError(data, fallback) {
   if (!data) return fallback
