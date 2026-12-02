@@ -390,6 +390,25 @@ export function setStoredToken(token) {
   else localStorage.removeItem(TOKEN_KEY)
 }
 
+// Marker token for the guest/demo mode. On GitHub Pages there is no backend
+// to authenticate against, so this lets a visitor view the client area.
+export const DEMO_TOKEN = 'demo'
+
+const DEMO_USER_KEY = 'saffron_demo_user'
+
+export function getStoredDemoUser() {
+  try {
+    return JSON.parse(localStorage.getItem(DEMO_USER_KEY))
+  } catch {
+    return null
+  }
+}
+
+export function setStoredDemoUser(user) {
+  if (user) localStorage.setItem(DEMO_USER_KEY, JSON.stringify(user))
+  else localStorage.removeItem(DEMO_USER_KEY)
+}
+
 // Turn a DRF error object into the first human-readable message.
 function firstError(data, fallback) {
   if (!data) return fallback

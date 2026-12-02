@@ -4,7 +4,7 @@ import { useAuth } from '../auth.jsx'
 import Icon from '../components/Icon.jsx'
 
 export default function Login() {
-  const { user, signIn } = useAuth()
+  const { user, signIn, demoSignIn } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const from = location.state?.from || '/app'
@@ -75,6 +75,11 @@ export default function Login() {
               {!busy && <Icon name="arrowRight" size={18} />}
             </button>
           </form>
+
+          <div className="auth__divider"><span>or</span></div>
+          <button type="button" className="btn btn--ghost auth__demo" onClick={demoSignIn}>
+            Continue as a demo traveller
+          </button>
 
           <p className="auth__foot">
             New to Saffron?{' '}

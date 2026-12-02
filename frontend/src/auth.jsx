@@ -1,5 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { getMe, getStoredToken, setStoredToken, loginRequest, registerRequest } from './api.js'
+import {
+  DEMO_TOKEN, getMe, getStoredDemoUser, getStoredToken, loginRequest,
+  registerRequest, setStoredDemoUser, setStoredToken,
+} from './api.js'
 
 // Holds the signed-in user and token for the whole app. The token lives in
 // localStorage so a refresh keeps the user signed in.
@@ -12,6 +15,12 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const token = getStoredToken()
     if (!token) {
+      setLoading(false)
+      return
+    }
+    // Demo mode needs no server: restore the saved demo traveller directly.
+    if (token === DEMO_TOKEN) {
+      setUser(getStoredDemoUser())
       setLoading(false)
       return
     }
@@ -35,13 +44,22 @@ export function AuthProvider({ children }) {
     return data.user
   }, [])
 
+  const demoSignIn = useCallback(() => {
+    const demoUser = { id: 0, name: 'Demo Traveller', email: 'demo@saffron.test' }
+    setStoredToken(DEMO_TOKEN)
+    setStoredDemoUser(demoUser)
+    setUser(demoUser)
+    return demoUser
+  }, [])
+
   const signOut = useCallback(() => {
     setStoredToken(null)
+    setStoredDemoUser(null)
     setUser(null)
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, demoSignIn, signOut }}>
       {children}
     </AuthContext.Provider>
   )

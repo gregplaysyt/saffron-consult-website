@@ -2045,6 +2045,30 @@ ul {
   font-size: 14px;
 }
 
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  color: var(--muted-2);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth__divider::before,
+.auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth__demo {
+  width: 100%;
+  justify-content: center;
+}
+
 .auth__link {
   color: var(--orange);
   font-weight: 600;
