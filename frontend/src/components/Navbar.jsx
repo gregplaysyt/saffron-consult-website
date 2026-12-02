@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import logoColor from '../assets/logo-color.png'
@@ -14,13 +14,23 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   function close() {
     setOpen(false)
   }
 
   return (
-    <header className="nav">
+    <header className={scrolled ? "nav is-scrolled" : "nav"}>
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" onClick={close}>
           <img className="nav__logo" src={logoColor} alt="Saffron" />

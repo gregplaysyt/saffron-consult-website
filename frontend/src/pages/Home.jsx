@@ -4,6 +4,7 @@ import { getDestinations } from '../api.js'
 import SectionHeading from '../components/SectionHeading.jsx'
 import DestinationCard from '../components/DestinationCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
+import Faq from '../components/Faq.jsx'
 import Icon from '../components/Icon.jsx'
 
 const RETREATS = [
@@ -63,6 +64,9 @@ export default function Home() {
           style={{ backgroundImage: "url(images/hero.jpg)" }}
         />
         <div className="hero__glow" aria-hidden="true" />
+        <div className="hero__blob hero__blob--1" aria-hidden="true" />
+        <div className="hero__blob hero__blob--2" aria-hidden="true" />
+        <div className="hero__blob hero__blob--3" aria-hidden="true" />
         <div className="container">
           <div className="hero__copy">
             <p className="eyebrow hero__rise" style={{ '--d': '0ms' }}>
@@ -195,6 +199,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Faq />
       <CtaBand />
     </>
   )

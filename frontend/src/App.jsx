@@ -10,6 +10,7 @@ import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Article from './pages/Article.jsx'
 import { initReveal } from './reveal.js'
+import BackToTop from './components/BackToTop.jsx'
 
 // On navigation, scroll to the top of the page, or to a #hash target when one
 // is present (used by the "Services" nav link, which points at the Home
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
+      <BackToTop />
       <Footer />
     </>
   )
