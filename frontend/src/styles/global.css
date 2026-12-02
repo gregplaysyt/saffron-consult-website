@@ -545,7 +545,8 @@ ul {
   color: var(--muted-2);
 }
 
-.enquiry-bar__field input {
+.enquiry-bar__field input,
+.enquiry-bar__field select {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius-input);
@@ -553,6 +554,11 @@ ul {
   font-family: var(--font-body);
   font-size: 15px;
   color: var(--ink);
+  background: var(--white);
+}
+
+.enquiry-bar__field input[type='date'] {
+  min-height: 45px;
 }
 
 .enquiry-bar__field input::placeholder {

@@ -18,12 +18,43 @@ const INITIAL_FORM = {
   message: '',
 }
 
+function formatDay(iso) {
+  if (!iso) return ''
+  const date = new Date(`${iso}T00:00:00`)
+  if (Number.isNaN(date.getTime())) return iso
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+function formatDateRange(checkIn, checkOut) {
+  if (!checkIn && !checkOut) return ''
+  if (checkIn && checkOut) return `${formatDay(checkIn)} - ${formatDay(checkOut)}`
+  return formatDay(checkIn || checkOut)
+}
+
+// Turn the home page enquiry into the contact form's initial values so the
+// user never has to type their destination or dates twice.
+function buildPrefill(state) {
+  const dates = formatDateRange(state?.checkIn, state?.checkOut)
+  let destination = state?.destination || ''
+  if (dates) {
+    destination = destination ? `${destination} (${dates})` : dates
+  }
+  return {
+    destination,
+    travellers: state?.travellers || '',
+  }
+}
+
 export default function Contact() {
   const location = useLocation()
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(() => ({
     ...INITIAL_FORM,
-    destination: location.state?.destination || '',
-  })
+    ...buildPrefill(location.state),
+  }))
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [errorMessage, setErrorMessage] = useState('')

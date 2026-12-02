@@ -26,6 +26,12 @@ const RETREATS = [
 
 export default function Home() {
   const [destinations, setDestinations] = useState([])
+  const [enquiry, setEnquiry] = useState({
+    destination: '',
+    checkIn: '',
+    checkOut: '',
+    travellers: '',
+  })
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -33,13 +39,18 @@ export default function Home() {
   }, [])
 
   const featured = destinations.slice(0, 3)
+  const today = new Date().toISOString().split('T')[0]
 
-  function handleEnquirySubmit(e) {
-    e.preventDefault()
-    const data = new FormData(e.target)
-    // Hand the destination across to the contact form so the user does not
-    // have to type it twice.
-    navigate('/contact', { state: { destination: data.get('destination') || '' } })
+  function handleEnquiryChange(e) {
+    const { name, value } = e.target
+    setEnquiry((prev) => ({ ...prev, [name]: value }))
+  }
+
+  // Carry the enquiry bar's answers over to the contact form so the user
+  // never has to type their destination or dates twice.
+  function startPlanning(e) {
+    if (e) e.preventDefault()
+    navigate('/contact', { state: { ...enquiry } })
   }
 
   return (
@@ -65,33 +76,70 @@ export default function Home() {
               baths and quiet places - so you come home rested instead of tired.
             </p>
             <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
-              <Link to="/contact" className="btn btn--primary">
+              <button type="button" className="btn btn--primary" onClick={() => startPlanning()}>
                 Plan my retreat
                 <Icon name="arrowRight" size={18} />
-              </Link>
+              </button>
               <Link to="/destinations" className="btn btn--ghost">
                 Explore destinations
               </Link>
             </div>
           </div>
 
-          <form className="enquiry-bar hero__rise" style={{ '--d': '360ms' }} onSubmit={handleEnquirySubmit}>
+          <form className="enquiry-bar hero__rise" style={{ '--d': '360ms' }} onSubmit={startPlanning}>
             <div className="enquiry-bar__field">
               <label htmlFor="enq-destination">Destination</label>
-              <input
+              <select
                 id="enq-destination"
                 name="destination"
-                type="text"
-                placeholder="Where would you like to rest?"
+                value={enquiry.destination}
+                onChange={handleEnquiryChange}
+              >
+                <option value="">Where would you like to rest?</option>
+                {destinations.map((d) => (
+                  <option key={d.id} value={d.name}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="enquiry-bar__field">
+              <label htmlFor="enq-checkin">Check-in</label>
+              <input
+                id="enq-checkin"
+                name="checkIn"
+                type="date"
+                min={today}
+                value={enquiry.checkIn}
+                onChange={handleEnquiryChange}
               />
             </div>
             <div className="enquiry-bar__field">
-              <label htmlFor="enq-dates">Travel dates</label>
-              <input id="enq-dates" name="dates" type="text" placeholder="Add dates" />
+              <label htmlFor="enq-checkout">Check-out</label>
+              <input
+                id="enq-checkout"
+                name="checkOut"
+                type="date"
+                min={enquiry.checkIn || today}
+                value={enquiry.checkOut}
+                onChange={handleEnquiryChange}
+              />
             </div>
             <div className="enquiry-bar__field">
               <label htmlFor="enq-travellers">Travellers</label>
-              <input id="enq-travellers" name="travellers" type="text" placeholder="2 adults" />
+              <select
+                id="enq-travellers"
+                name="travellers"
+                value={enquiry.travellers}
+                onChange={handleEnquiryChange}
+              >
+                <option value="">How many?</option>
+                <option value="1 adult">1 adult</option>
+                <option value="2 adults">2 adults</option>
+                <option value="3 adults">3 adults</option>
+                <option value="4 adults">4 adults</option>
+                <option value="5+ adults">5+ adults</option>
+              </select>
             </div>
             <button type="submit" className="btn btn--primary">
               Start planning
