@@ -1343,6 +1343,12 @@ ul {
     border-bottom: 1px solid var(--border);
   }
 
+  /* Drop the desktop animated underline in the stacked mobile menu;
+     the divider line above is the cleaner separator there. */
+  .nav__link::after {
+    display: none;
+  }
+
   .nav__cta {
     margin: 16px 0 0;
   }
