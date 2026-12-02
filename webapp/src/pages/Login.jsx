@@ -34,6 +34,9 @@ export default function Login() {
   return (
     <section className="auth section section--white">
       <div className="container">
+        <Link to="/" className="auth__back">
+          <Icon name="arrowLeft" size={16} /> Back to sanctuary
+        </Link>
         <div className="auth__card">
           <div className="auth__head">
             <span className="eyebrow">The Saffron Sanctuary</span>

@@ -258,3 +258,19 @@
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.07); }
 }
+
+/* Back link on the sign-in page */
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.auth__back:hover {
+  color: var(--orange);
+}

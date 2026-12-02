@@ -77,6 +77,56 @@ export default function Welcome() {
           </div>
         </div>
       </section>
+
+      <section className="section section--light">
+        <div className="container">
+          <div className="stats-strip stats-strip--about">
+            <div>
+              <div className="stat__value">30+</div>
+              <div className="stat__label">Hand-picked retreats</div>
+            </div>
+            <div>
+              <div className="stat__value">2,400+</div>
+              <div className="stat__label">Happy travellers</div>
+            </div>
+            <div>
+              <div className="stat__value">4.9</div>
+              <div className="stat__label">Average rating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--white">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head__body">
+              <p className="eyebrow">How it works</p>
+              <h2 className="section-head__title">How your sanctuary works</h2>
+              <p className="section-head__intro">
+                Three simple steps from arrival to a fully planned retreat.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-3">
+            <div className="how-card card">
+              <span className="how-card__number">01</span>
+              <h3>Create your account</h3>
+              <p>Sign up in under a minute and your private sanctuary is ready.</p>
+            </div>
+            <div className="how-card card">
+              <span className="how-card__number">02</span>
+              <h3>Book your retreat</h3>
+              <p>Browse retreats, pick your dates and travellers, and reserve your spot.</p>
+            </div>
+            <div className="how-card card">
+              <span className="how-card__number">03</span>
+              <h3>Track and chat</h3>
+              <p>Follow your itinerary, finish your wellness plan and message your consultant.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
