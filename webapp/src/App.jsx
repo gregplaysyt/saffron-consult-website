@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './auth.jsx'
+import { initReveal } from './reveal.js'
 import LoadingTransition from './components/LoadingTransition.jsx'
 import AppShell from './components/AppShell.jsx'
 import Welcome from './pages/Welcome.jsx'
@@ -22,6 +24,13 @@ import TripPortal from './pages/TripPortal.jsx'
 
 export default function App() {
   const { transitioning } = useAuth()
+
+  // Start the scroll-reveal observer so cards that use `.reveal` (retreats,
+  // detail panels) fade in instead of staying hidden at opacity 0.
+  useEffect(() => {
+    initReveal()
+  }, [])
+
   return (
     <>
       <Routes>
