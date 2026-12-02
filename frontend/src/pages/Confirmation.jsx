@@ -81,8 +81,11 @@ export default function Confirmation() {
           </div>
 
           <div className="confirm__actions">
-            <Link to="/app" className="btn btn--navy">Go to my dashboard</Link>
-            <Link to="/retreats" className="btn btn--primary">Book another retreat</Link>
+            <Link to={`/app/trips/${booking.reference}/consultation`} className="btn btn--primary">
+              Complete wellness questionnaire <Icon name="arrowRight" size={18} />
+            </Link>
+            <Link to="/app/trips" className="btn btn--navy">View my trips</Link>
+            <Link to="/retreats" className="btn btn--ghost">Book another retreat</Link>
           </div>
         </div>
       </div>

@@ -524,6 +524,8 @@ export async function createBooking(payload) {
       contact_name: payload.contact_name,
       contact_email: payload.contact_email,
       status: 'pending',
+      consultation_status: 'not_submitted',
+      consultation_forms: [],
     }
     writeLocalBooking(booking)
     return booking
@@ -560,4 +562,46 @@ export async function getBooking(reference) {
   }
   if (!res.ok) throw new Error('Booking not found.')
   return await res.json()
+}
+
+// --- My bookings & consultation forms ---
+
+export async function getMyBookings() {
+  const token = getStoredToken()
+  // Demo mode has no server, so return the locally saved bookings directly.
+  if (token === DEMO_TOKEN) return Object.values(readLocalBookings())
+
+  if (!token) return Object.values(readLocalBookings())
+
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/mine/`, {
+      headers: { Authorization: `Token ${token}` },
+    })
+  } catch {
+    return Object.values(readLocalBookings())
+  }
+  if (!res.ok) return Object.values(readLocalBookings())
+  return await res.json()
+}
+
+export async function submitConsultation(reference, forms) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/consultation/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ forms }),
+    })
+  } catch {
+    const booking = readLocalBookings()[reference]
+    if (!booking) throw new Error('Booking not found.')
+    booking.consultation_status = 'submitted'
+    booking.consultation_forms = forms
+    writeLocalBooking(booking)
+    return booking
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(firstError(data, 'Could not save the consultation.'))
+  return data
 }

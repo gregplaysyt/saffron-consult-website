@@ -119,6 +119,10 @@ class Booking(models.Model):
         PENDING = 'pending', 'Pending'
         CONFIRMED = 'confirmed', 'Confirmed'
 
+    class ConsultationStatus(models.TextChoices):
+        NOT_SUBMITTED = 'not_submitted', 'Not submitted'
+        SUBMITTED = 'submitted', 'Submitted'
+
     reference = models.CharField(max_length=20, unique=True, editable=False)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -137,7 +141,39 @@ class Booking(models.Model):
     contact_name = models.CharField(max_length=200)
     contact_email = models.EmailField()
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    consultation_status = models.CharField(
+        max_length=20,
+        choices=ConsultationStatus.choices,
+        default=ConsultationStatus.NOT_SUBMITTED,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f'{self.reference} - {self.retreat_name}'
+
+
+class ConsultationForm(models.Model):
+    """A per-traveller wellness questionnaire filled in after booking. One row
+    per traveller in the party, all linked to a single booking."""
+
+    class ActivityLevel(models.TextChoices):
+        GENTLE = 'gentle', 'Gentle'
+        MODERATE = 'moderate', 'Moderate'
+        ACTIVE = 'active', 'Active'
+
+    booking = models.ForeignKey(
+        Booking,
+        on_delete=models.CASCADE,
+        related_name='consultation_forms',
+    )
+    traveler_index = models.IntegerField(default=0)
+    dietary_requirements = models.TextField(blank=True)
+    activity_level = models.CharField(
+        max_length=20, choices=ActivityLevel.choices, default=ActivityLevel.GENTLE,
+    )
+    preferred_spa_treatments = models.TextField(blank=True)
+    medical_notes = models.TextField(blank=True)
+    preferred_contact_time = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f'Consultation for {self.booking.reference} (traveller {self.traveler_index})'

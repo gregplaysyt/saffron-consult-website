@@ -1,8 +1,8 @@
 from rest_framework import serializers
 
 from .models import (
-    Booking, Destination, Enquiry, Flight, ForumThread, NewsArticle,
-    Retreat, TeamMember,
+    Booking, ConsultationForm, Destination, Enquiry, Flight, ForumThread,
+    NewsArticle, Retreat, TeamMember,
 )
 
 
@@ -103,12 +103,24 @@ class FlightSerializer(serializers.ModelSerializer):
         ]
 
 
+class ConsultationFormSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ConsultationForm
+        fields = [
+            'traveler_index', 'dietary_requirements', 'activity_level',
+            'preferred_spa_treatments', 'medical_notes', 'preferred_contact_time',
+        ]
+
+
 class BookingSerializer(serializers.ModelSerializer):
+    consultation_forms = ConsultationFormSerializer(many=True, read_only=True)
+
     class Meta:
         model = Booking
         fields = [
             'reference', 'retreat_slug', 'retreat_name', 'check_in',
             'party_size', 'price_per_person', 'flights', 'total',
-            'contact_name', 'contact_email', 'status', 'created_at',
+            'contact_name', 'contact_email', 'status', 'consultation_status',
+            'consultation_forms', 'created_at',
         ]
-        read_only_fields = ['reference', 'total', 'status', 'created_at']
+        read_only_fields = ['reference', 'total', 'status', 'consultation_status', 'consultation_forms', 'created_at']

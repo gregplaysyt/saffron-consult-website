@@ -19,6 +19,9 @@ import CartPage from './pages/CartPage.jsx'
 import Flights from './pages/Flights.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Confirmation from './pages/Confirmation.jsx'
+import MyBookings from './pages/MyBookings.jsx'
+import BookingDetail from './pages/BookingDetail.jsx'
+import Consultation from './pages/Consultation.jsx'
 import { initReveal } from './reveal.js'
 import BackToTop from './components/BackToTop.jsx'
 
@@ -63,6 +66,9 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/app" element={<Dashboard />} />
+          <Route path="/app/trips" element={<MyBookings />} />
+          <Route path="/app/trips/:reference" element={<BookingDetail />} />
+          <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
           <Route path="/retreats" element={<Retreats />} />
           <Route path="/retreats/:slug" element={<RetreatDetail />} />
           <Route path="/book/:slug" element={<BookRetreat />} />

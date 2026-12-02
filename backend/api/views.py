@@ -7,8 +7,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import (
-    Booking, Destination, Enquiry, Flight, ForumThread, NewsArticle,
-    Retreat, TeamMember,
+    Booking, ConsultationForm, Destination, Enquiry, Flight, ForumThread,
+    NewsArticle, Retreat, TeamMember,
 )
 from .serializers import (
     BookingSerializer,
@@ -183,4 +183,51 @@ class BookingPayView(APIView):
         booking = get_object_or_404(Booking, reference=reference)
         booking.status = Booking.Status.CONFIRMED
         booking.save(update_fields=['status'])
+        return Response(BookingSerializer(booking).data)
+
+
+# --- My bookings & consultation forms ---
+
+class MyBookingsView(APIView):
+    """Lists the signed-in traveller's bookings. Bookings are matched by the
+    contact email captured at checkout, so an account created later still
+    finds trips booked under the same address."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        email = (request.user.email or '').strip().lower()
+        bookings = Booking.objects.filter(contact_email__iexact=email).order_by('-created_at')
+        return Response(BookingSerializer(bookings, many=True).data)
+
+
+class ConsultationSubmitView(APIView):
+    """Stores the per-traveller wellness questionnaire and marks the booking's
+    consultation as submitted. Re-submitting replaces the previous answers."""
+
+    def post(self, request, reference):
+        booking = get_object_or_404(Booking, reference=reference)
+        forms = request.data.get('forms')
+
+        if not isinstance(forms, list) or len(forms) != booking.party_size:
+            return Response(
+                {'detail': f'Please complete all {booking.party_size} traveller sections.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        booking.consultation_forms.all().delete()
+        for index, raw in enumerate(forms):
+            raw = raw or {}
+            ConsultationForm.objects.create(
+                booking=booking,
+                traveler_index=index,
+                dietary_requirements=raw.get('dietaryRequirements', ''),
+                activity_level=raw.get('activityLevel', 'gentle'),
+                preferred_spa_treatments=raw.get('preferredSpaTreatments', ''),
+                medical_notes=raw.get('medicalNotes', ''),
+                preferred_contact_time=raw.get('preferredContactTime', ''),
+            )
+
+        booking.consultation_status = Booking.ConsultationStatus.SUBMITTED
+        booking.save(update_fields=['consultation_status'])
         return Response(BookingSerializer(booking).data)
