@@ -2067,6 +2067,13 @@ ul {
 .auth__demo {
   width: 100%;
   justify-content: center;
+  background: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.auth__demo:hover {
+  background: rgba(30, 42, 90, 0.06);
 }
 
 .auth__link {
