@@ -170,7 +170,7 @@ ul {
 
 .btn--primary {
   background: var(--orange);
-  color: var(--navy);
+  color: var(--white);
 }
 
 .btn--primary:hover {
