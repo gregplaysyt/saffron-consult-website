@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import AppShell from './components/AppShell.jsx'
+import Welcome from './pages/Welcome.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -20,13 +21,13 @@ import TripPortal from './pages/TripPortal.jsx'
 export default function App() {
   return (
     <Routes>
-      {/* Auth screens sit outside the sidebar (not signed in yet). */}
+      {/* Intro + auth screens sit outside the sidebar. */}
+      <Route path="/" element={<Welcome />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
       {/* Everything else lives inside the Sanctuary sidebar shell. */}
       <Route element={<AppShell />}>
-        <Route path="/" element={<Navigate to="/app" replace />} />
         <Route path="/retreats" element={<Retreats />} />
         <Route path="/retreats/:slug" element={<RetreatDetail />} />
         <Route path="/book/:slug" element={<BookRetreat />} />

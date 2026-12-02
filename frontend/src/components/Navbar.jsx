@@ -53,7 +53,7 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          <a href={`${SANCTUARY_URL}#/retreats`} className="nav__link" onClick={close}>
+          <a href={SANCTUARY_URL} className="nav__link" onClick={close}>
             Retreats
           </a>
           <a href={SANCTUARY_URL} className="btn btn--primary btn--sm nav__cta" onClick={close}>

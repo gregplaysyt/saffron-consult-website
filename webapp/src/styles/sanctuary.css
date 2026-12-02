@@ -113,6 +113,34 @@
   padding: 32px 40px 48px;
 }
 
+/* Welcome / intro page (shown before entering the Sanctuary) -------------- */
+
+.welcome__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c9cfe4;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 48px;
+}
+
+.welcome__back:hover {
+  color: #ffffff;
+}
+
+.welcome__head {
+  max-width: 720px;
+}
+
+.welcome__logo {
+  height: 56px;
+  width: auto;
+  display: block;
+  margin-bottom: 24px;
+}
+
 /* Stack the sidebar on small screens; links become a scrollable row. */
 @media (max-width: 860px) {
   .sanctuary {
