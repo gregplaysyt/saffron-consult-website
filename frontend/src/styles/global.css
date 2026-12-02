@@ -1224,13 +1224,6 @@ ul {
   justify-self: start;
 }
 
-.privacy-note {
-  grid-column: 1 / -1;
-  color: var(--muted-2);
-  font-size: 13px;
-  margin-top: -8px;
-}
-
 .notice {
   padding: 14px 18px;
   border-radius: var(--radius-input);
@@ -1386,8 +1379,7 @@ ul {
   }
 
   .form-field--full,
-  .consent,
-  .privacy-note {
+  .consent {
     grid-column: 1;
   }
 

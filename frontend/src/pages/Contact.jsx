@@ -237,11 +237,6 @@ export default function Contact() {
                 <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending...' : 'Send enquiry'}
                 </button>
-
-                <p className="privacy-note">
-                  We reply within one working day. No mailing list, and we never resell your
-                  details.
-                </p>
               </form>
             </div>
 
