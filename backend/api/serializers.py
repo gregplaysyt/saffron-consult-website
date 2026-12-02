@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from .models import (
     Booking, ConsultationForm, Destination, Enquiry, Flight, ForumThread,
-    NewsArticle, Retreat, TeamMember,
+    NewsArticle, Retreat, TeamMember, ThreadMessage,
 )
 
 
@@ -110,6 +110,13 @@ class ConsultationFormSerializer(serializers.ModelSerializer):
             'traveler_index', 'dietary_requirements', 'activity_level',
             'preferred_spa_treatments', 'medical_notes', 'preferred_contact_time',
         ]
+
+
+class ThreadMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ThreadMessage
+        fields = ['id', 'sender_role', 'text', 'created_at']
+        read_only_fields = ['id', 'sender_role', 'created_at']
 
 
 class BookingSerializer(serializers.ModelSerializer):

@@ -7,7 +7,7 @@ import Icon from '../components/Icon.jsx'
 const TILES = [
   { icon: 'compass', title: 'Discover retreats', text: 'Browse and book wellness retreats.', to: '/retreats', ready: true },
   { icon: 'document', title: 'My trips', text: 'See your bookings and itineraries.', to: '/app/trips', ready: true },
-  { icon: 'mail', title: 'Messages', text: 'Chat with your consultant.', to: '/app', ready: false },
+  { icon: 'mail', title: 'Messages', text: 'Chat with your consultant.', to: '/app/messages', ready: true },
   { icon: 'heart', title: 'Wellness plan', text: 'Your personalised rest plan.', to: '/app', ready: false },
 ]
 

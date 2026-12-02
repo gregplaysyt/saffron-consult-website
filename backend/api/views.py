@@ -8,7 +8,7 @@ from rest_framework.views import APIView
 
 from .models import (
     Booking, ConsultationForm, Destination, Enquiry, Flight, ForumThread,
-    NewsArticle, Retreat, TeamMember,
+    NewsArticle, Retreat, TeamMember, ThreadMessage,
 )
 from .serializers import (
     BookingSerializer,
@@ -19,6 +19,7 @@ from .serializers import (
     NewsArticleSerializer,
     RetreatSerializer,
     TeamMemberSerializer,
+    ThreadMessageSerializer,
 )
 
 # Fixed community numbers from the design spec's forum stats.
@@ -231,3 +232,32 @@ class ConsultationSubmitView(APIView):
         booking.consultation_status = Booking.ConsultationStatus.SUBMITTED
         booking.save(update_fields=['consultation_status'])
         return Response(BookingSerializer(booking).data)
+
+
+# --- Chat with consultants ---
+
+class MessageListView(APIView):
+    """Lists a booking's conversation and lets the customer post a message."""
+
+    def get(self, request, reference):
+        booking = get_object_or_404(Booking, reference=reference)
+        messages = booking.messages.all()
+        return Response(ThreadMessageSerializer(messages, many=True).data)
+
+    def post(self, request, reference):
+        booking = get_object_or_404(Booking, reference=reference)
+        text = (request.data.get('text') or '').strip()
+        if not text:
+            return Response(
+                {'detail': 'Message cannot be empty.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        message = ThreadMessage.objects.create(
+            booking=booking,
+            sender_role=ThreadMessage.SenderRole.CUSTOMER,
+            text=text,
+        )
+        return Response(
+            ThreadMessageSerializer(message).data,
+            status=status.HTTP_201_CREATED,
+        )

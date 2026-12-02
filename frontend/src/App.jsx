@@ -22,6 +22,8 @@ import Confirmation from './pages/Confirmation.jsx'
 import MyBookings from './pages/MyBookings.jsx'
 import BookingDetail from './pages/BookingDetail.jsx'
 import Consultation from './pages/Consultation.jsx'
+import Messages from './pages/Messages.jsx'
+import Conversation from './pages/Conversation.jsx'
 import { initReveal } from './reveal.js'
 import BackToTop from './components/BackToTop.jsx'
 
@@ -69,6 +71,8 @@ export default function App() {
           <Route path="/app/trips" element={<MyBookings />} />
           <Route path="/app/trips/:reference" element={<BookingDetail />} />
           <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
+          <Route path="/app/messages" element={<Messages />} />
+          <Route path="/app/messages/:reference" element={<Conversation />} />
           <Route path="/retreats" element={<Retreats />} />
           <Route path="/retreats/:slug" element={<RetreatDetail />} />
           <Route path="/book/:slug" element={<BookRetreat />} />

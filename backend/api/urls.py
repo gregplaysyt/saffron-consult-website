@@ -20,5 +20,6 @@ urlpatterns = [
     path('bookings/<str:reference>/', views.BookingDetailView.as_view()),
     path('bookings/<str:reference>/pay/', views.BookingPayView.as_view()),
     path('bookings/<str:reference>/consultation/', views.ConsultationSubmitView.as_view()),
+    path('bookings/<str:reference>/messages/', views.MessageListView.as_view()),
     path('health/', views.HealthView.as_view()),
 ]

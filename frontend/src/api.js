@@ -605,3 +605,126 @@ export async function submitConsultation(reference, forms) {
   if (!res.ok) throw new Error(firstError(data, 'Could not save the consultation.'))
   return data
 }
+
+// --- Chat with consultants ---
+
+const MESSAGES_KEY = 'saffron_messages'
+
+function readLocalMessages() {
+  try {
+    return JSON.parse(sessionStorage.getItem(MESSAGES_KEY)) || {}
+  } catch {
+    return {}
+  }
+}
+
+function writeLocalMessage(reference, message) {
+  const map = readLocalMessages()
+  if (!map[reference]) map[reference] = []
+  map[reference].push(message)
+  try {
+    sessionStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
+  } catch {
+    // Storage unavailable (private mode); the in-memory return still works.
+  }
+}
+
+const CONSULTANT_REPLIES = [
+  'Thanks for reaching out. I will look into that and get back to you shortly.',
+  'Good question. I have noted it and will confirm the details with our team.',
+  'I am on it. Expect a follow-up message from me later today.',
+  'That sounds lovely. I will make sure it is arranged for your stay.',
+]
+
+export async function getMessages(reference) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`)
+  } catch {
+    return (readLocalMessages()[reference]) || []
+  }
+  if (!res.ok) return (readLocalMessages()[reference]) || []
+  return await res.json()
+}
+
+export async function sendMessage(reference, text) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    })
+  } catch {
+    // Backend unreachable (GitHub Pages): save locally and simulate a
+    // consultant reply so the demo chat feels like a real conversation.
+    const message = {
+      id: `local-${Date.now()}`,
+      sender_role: 'customer',
+      text,
+      created_at: new Date().toISOString(),
+    }
+    writeLocalMessage(reference, message)
+    writeLocalMessage(reference, {
+      id: `local-${Date.now()}-reply`,
+      sender_role: 'staff',
+      text: CONSULTANT_REPLIES[Math.floor(Math.random() * CONSULTANT_REPLIES.length)],
+      created_at: new Date(Date.now() + 1000).toISOString(),
+    })
+    return message
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(firstError(data, 'Could not send the message.'))
+  return data
+}
+
+// Seed a sample booking and conversation so the demo traveller sees a working
+// chat the moment they open the Messages page (no backend required).
+const DEMO_BOOKING_REF = 'SFN-DEMO01'
+
+export function seedDemoConversation() {
+  if (Object.keys(readLocalBookings()).length > 0) return
+
+  writeLocalBooking({
+    reference: DEMO_BOOKING_REF,
+    retreat_slug: 'ocean-calm-retreat',
+    retreat_name: 'Ocean Calm Retreat',
+    check_in: '2026-11-06',
+    party_size: 1,
+    price_per_person: 185000,
+    flights: [],
+    total: 185000,
+    contact_name: 'Demo Traveller',
+    contact_email: 'demo@saffron.test',
+    status: 'confirmed',
+    consultation_status: 'submitted',
+    consultation_forms: [],
+  })
+
+  const map = readLocalMessages()
+  map[DEMO_BOOKING_REF] = [
+    {
+      id: 'demo-1',
+      sender_role: 'staff',
+      text: 'Hi there, and welcome to Saffron. I am your wellness consultant - how can I help you prepare for your retreat?',
+      created_at: new Date(Date.now() - 7200000).toISOString(),
+    },
+    {
+      id: 'demo-2',
+      sender_role: 'customer',
+      text: 'Hi! I was wondering what I should pack for the morning beach yoga sessions.',
+      created_at: new Date(Date.now() - 7100000).toISOString(),
+    },
+    {
+      id: 'demo-3',
+      sender_role: 'staff',
+      text: 'Great question. Bring light, breathable clothing and sunscreen - we provide the mats, water and towels.',
+      created_at: new Date(Date.now() - 7000000).toISOString(),
+    },
+  ]
+  try {
+    sessionStorage.setItem(MESSAGES_KEY, JSON.stringify(map))
+  } catch {
+    // Storage unavailable; the seed still works for the current session.
+  }
+}

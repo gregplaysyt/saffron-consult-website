@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import {
   DEMO_TOKEN, getMe, getStoredDemoUser, getStoredToken, loginRequest,
-  registerRequest, setStoredDemoUser, setStoredToken,
+  registerRequest, seedDemoConversation, setStoredDemoUser, setStoredToken,
 } from './api.js'
 
 // Holds the signed-in user and token for the whole app. The token lives in
@@ -48,6 +48,7 @@ export function AuthProvider({ children }) {
     const demoUser = { id: 0, name: 'Demo Traveller', email: 'demo@saffron.test' }
     setStoredToken(DEMO_TOKEN)
     setStoredDemoUser(demoUser)
+    seedDemoConversation()
     setUser(demoUser)
     return demoUser
   }, [])
