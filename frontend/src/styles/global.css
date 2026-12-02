@@ -1534,13 +1534,15 @@ ul {
   transition-delay: 320ms;
 }
 
-/* Mobile: cards slide in from the sides, alternating, for a livelier feel. */
+/* Mobile: cards slide in from the sides, alternating, for a livelier feel.
+   `:not(.is-visible)` stops these from overriding the settled state, so a
+   card never stays stuck off-screen after it has revealed. */
 @media (max-width: 768px) {
-  .reveal--side {
+  .reveal--side:not(.is-visible) {
     transform: translateX(-64px);
   }
 
-  .reveal--side:nth-child(even) {
+  .reveal--side:nth-child(even):not(.is-visible) {
     transform: translateX(64px);
   }
 }
