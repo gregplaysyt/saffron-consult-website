@@ -2199,6 +2199,7 @@ ul {
   font-family: var(--font-heading);
   font-size: 22px;
   margin: 0 0 6px;
+  color: #fff;
 }
 
 .dashboard__next p {
