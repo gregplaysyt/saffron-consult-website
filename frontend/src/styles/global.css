@@ -1161,6 +1161,11 @@ ul {
   margin-bottom: 24px;
 }
 
+/* Keep the form clear of the sticky navbar when scrolled into view. */
+#contact-form {
+  scroll-margin-top: 96px;
+}
+
 .form {
   display: grid;
   grid-template-columns: 1fr 1fr;

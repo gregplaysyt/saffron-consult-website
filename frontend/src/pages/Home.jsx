@@ -50,7 +50,7 @@ export default function Home() {
   // never has to type their destination or dates twice.
   function startPlanning(e) {
     if (e) e.preventDefault()
-    navigate('/contact', { state: { ...enquiry } })
+    navigate('/contact#contact-form', { state: { ...enquiry } })
   }
 
   return (

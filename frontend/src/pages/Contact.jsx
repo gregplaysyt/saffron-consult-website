@@ -131,7 +131,7 @@ export default function Contact() {
       <section className="section section--light">
         <div className="container">
           <div className="contact-grid">
-            <div className="contact-form-wrap">
+            <div className="contact-form-wrap" id="contact-form">
               <h2>Tell us about the rest you need</h2>
 
               {status === 'success' && (
