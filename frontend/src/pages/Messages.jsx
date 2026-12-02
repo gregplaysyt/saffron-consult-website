@@ -23,6 +23,10 @@ export default function Messages() {
   return (
     <section className="section section--white">
       <div className="container">
+        <Link to="/app" className="article-back">
+          <Icon name="arrowLeft" size={16} /> Back to dashboard
+        </Link>
+
         <div className="chat">
           <div className="chat__head">
             <p className="eyebrow">Messages</p>

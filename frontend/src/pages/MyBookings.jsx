@@ -24,6 +24,10 @@ export default function MyBookings() {
   return (
     <section className="section section--white">
       <div className="container">
+        <Link to="/app" className="article-back">
+          <Icon name="arrowLeft" size={16} /> Back to dashboard
+        </Link>
+
         <div className="trips">
           <div className="trips__head">
             <p className="eyebrow">My trips</p>

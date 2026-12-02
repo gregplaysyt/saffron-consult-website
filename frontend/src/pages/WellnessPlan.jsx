@@ -33,6 +33,10 @@ export default function WellnessPlan() {
   return (
     <section className="section section--white">
       <div className="container">
+        <Link to="/app" className="article-back">
+          <Icon name="arrowLeft" size={16} /> Back to dashboard
+        </Link>
+
         <div className="wellness">
           <div className="wellness__head">
             <p className="eyebrow">Wellness plan</p>
