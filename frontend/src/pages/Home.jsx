@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { getDestinations } from '../api.js'
 import SectionHeading from '../components/SectionHeading.jsx'
 import DestinationCard from '../components/DestinationCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
+import HeroFinder from '../components/HeroFinder.jsx'
 import Icon from '../components/Icon.jsx'
 
 const RETREATS = [
@@ -26,21 +27,12 @@ const RETREATS = [
 
 export default function Home() {
   const [destinations, setDestinations] = useState([])
-  const navigate = useNavigate()
 
   useEffect(() => {
     getDestinations().then(setDestinations)
   }, [])
 
   const featured = destinations.slice(0, 3)
-
-  function handleEnquirySubmit(e) {
-    e.preventDefault()
-    const data = new FormData(e.target)
-    // Hand the destination across to the contact form so the user does not
-    // have to type it twice.
-    navigate('/contact', { state: { destination: data.get('destination') || '' } })
-  }
 
   return (
     <>
@@ -75,28 +67,9 @@ export default function Home() {
             </div>
           </div>
 
-          <form className="enquiry-bar hero__rise" style={{ '--d': '360ms' }} onSubmit={handleEnquirySubmit}>
-            <div className="enquiry-bar__field">
-              <label htmlFor="enq-destination">Destination</label>
-              <input
-                id="enq-destination"
-                name="destination"
-                type="text"
-                placeholder="Where would you like to rest?"
-              />
-            </div>
-            <div className="enquiry-bar__field">
-              <label htmlFor="enq-dates">Travel dates</label>
-              <input id="enq-dates" name="dates" type="text" placeholder="Add dates" />
-            </div>
-            <div className="enquiry-bar__field">
-              <label htmlFor="enq-travellers">Travellers</label>
-              <input id="enq-travellers" name="travellers" type="text" placeholder="2 adults" />
-            </div>
-            <button type="submit" className="btn btn--primary">
-              Start planning
-            </button>
-          </form>
+          <div className="hero__rise" style={{ '--d': '360ms' }}>
+            <HeroFinder destinations={destinations} />
+          </div>
         </div>
       </section>
 
