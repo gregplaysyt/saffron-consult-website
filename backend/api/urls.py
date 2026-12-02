@@ -15,5 +15,8 @@ urlpatterns = [
     path('retreats/', views.RetreatListView.as_view()),
     path('retreats/<slug:slug>/', views.RetreatDetailView.as_view()),
     path('flights/', views.FlightListView.as_view()),
+    path('bookings/', views.BookingCreateView.as_view()),
+    path('bookings/<str:reference>/', views.BookingDetailView.as_view()),
+    path('bookings/<str:reference>/pay/', views.BookingPayView.as_view()),
     path('health/', views.HealthView.as_view()),
 ]

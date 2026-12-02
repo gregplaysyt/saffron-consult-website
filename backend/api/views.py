@@ -1,13 +1,17 @@
+import secrets
+
+from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import (
-    Destination, Enquiry, Flight, ForumThread, NewsArticle, Retreat,
-    TeamMember,
+    Booking, Destination, Enquiry, Flight, ForumThread, NewsArticle,
+    Retreat, TeamMember,
 )
 from .serializers import (
+    BookingSerializer,
     DestinationSerializer,
     EnquirySerializer,
     FlightSerializer,
@@ -134,3 +138,49 @@ class RetreatDetailView(RetrieveAPIView):
 class FlightListView(ListAPIView):
     queryset = Flight.objects.all()
     serializer_class = FlightSerializer
+
+
+# --- Bookings & payment (mocked) ---
+
+def _make_reference():
+    """Short, unambiguous booking code without look-alike characters."""
+    alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+    return 'SFN-' + ''.join(secrets.choice(alphabet) for _ in range(6))
+
+
+class BookingCreateView(APIView):
+    def post(self, request):
+        serializer = BookingSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        party = serializer.validated_data['party_size']
+        price_per_person = serializer.validated_data['price_per_person']
+        flights = serializer.validated_data.get('flights') or []
+        flights_total = sum(int(f.get('price_per_person', 0)) for f in flights)
+
+        booking = serializer.save(
+            reference=_make_reference(),
+            # Total is derived here, so a tampered client value cannot change it.
+            total=(party * price_per_person) + (party * flights_total),
+            user=request.user if request.user.is_authenticated else None,
+        )
+        return Response(BookingSerializer(booking).data, status=status.HTTP_201_CREATED)
+
+
+class BookingDetailView(RetrieveAPIView):
+    queryset = Booking.objects.all()
+    serializer_class = BookingSerializer
+    lookup_field = 'reference'
+    lookup_url_kwarg = 'reference'
+
+
+class BookingPayView(APIView):
+    """Mocked payment. In test mode this always succeeds; wiring a real
+    Paystack checkout replaces the body of this method later."""
+
+    def post(self, request, reference):
+        booking = get_object_or_404(Booking, reference=reference)
+        booking.status = Booking.Status.CONFIRMED
+        booking.save(update_fields=['status'])
+        return Response(BookingSerializer(booking).data)

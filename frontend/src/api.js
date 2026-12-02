@@ -441,3 +441,104 @@ export async function getMe(token) {
   if (!res.ok) throw new Error('Session expired.')
   return await res.json()
 }
+
+// --- Bookings & payment (mocked) ---
+
+const BOOKINGS_KEY = 'saffron_bookings'
+
+function readLocalBookings() {
+  try {
+    return JSON.parse(sessionStorage.getItem(BOOKINGS_KEY)) || {}
+  } catch {
+    return {}
+  }
+}
+
+function writeLocalBooking(booking) {
+  const map = readLocalBookings()
+  map[booking.reference] = booking
+  try {
+    sessionStorage.setItem(BOOKINGS_KEY, JSON.stringify(map))
+  } catch {
+    // Storage unavailable (private mode); the returned value still works.
+  }
+}
+
+function makeLocalReference() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  let ref = 'SFN-'
+  for (let i = 0; i < 6; i += 1) {
+    ref += alphabet[Math.floor(Math.random() * alphabet.length)]
+  }
+  return ref
+}
+
+function bookingTotal(p) {
+  const flights = p.flights || []
+  const flightsPerPerson = flights.reduce(
+    (sum, f) => sum + (Number(f.price_per_person) || 0),
+    0,
+  )
+  return p.party_size * p.price_per_person + p.party_size * flightsPerPerson
+}
+
+export async function createBooking(payload) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+  } catch {
+    // Backend unreachable (GitHub Pages): make a local, non-persisted booking
+    // so the whole flow can still be clicked through as a demo.
+    const booking = {
+      reference: makeLocalReference(),
+      retreat_slug: payload.retreat_slug,
+      retreat_name: payload.retreat_name,
+      check_in: payload.check_in,
+      party_size: payload.party_size,
+      price_per_person: payload.price_per_person,
+      flights: payload.flights || [],
+      total: bookingTotal(payload),
+      contact_name: payload.contact_name,
+      contact_email: payload.contact_email,
+      status: 'pending',
+    }
+    writeLocalBooking(booking)
+    return booking
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(firstError(data, 'Could not create the booking.'))
+  return data
+}
+
+export async function payBooking(reference) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/pay/`, { method: 'POST' })
+  } catch {
+    const booking = readLocalBookings()[reference]
+    if (!booking) throw new Error('Booking not found.')
+    booking.status = 'confirmed'
+    writeLocalBooking(booking)
+    return booking
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.detail || 'Payment could not be completed.')
+  return data
+}
+
+export async function getBooking(reference) {
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/`)
+  } catch {
+    const booking = readLocalBookings()[reference]
+    if (booking) return booking
+    throw new Error('Booking not found.')
+  }
+  if (!res.ok) throw new Error('Booking not found.')
+  return await res.json()
+}

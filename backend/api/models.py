@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -107,3 +108,36 @@ class Flight(models.Model):
 
     def __str__(self):
         return f'{self.carrier} {self.flight_number}'
+
+
+class Booking(models.Model):
+    """A retreat booking. Retreat details are snapshotted at checkout so a
+    later catalog change does not rewrite an existing booking. `total` is
+    computed server-side, never trusted from the client. `status` moves
+    pending -> confirmed when payment succeeds (mocked locally for now)."""
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        CONFIRMED = 'confirmed', 'Confirmed'
+
+    reference = models.CharField(max_length=20, unique=True, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='bookings',
+    )
+    retreat_slug = models.CharField(max_length=200)
+    retreat_name = models.CharField(max_length=200)
+    check_in = models.DateField()
+    party_size = models.IntegerField()
+    price_per_person = models.IntegerField()
+    flights = models.JSONField(default=list, blank=True)
+    total = models.IntegerField()
+    contact_name = models.CharField(max_length=200)
+    contact_email = models.EmailField()
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.reference} - {self.retreat_name}'

@@ -1,8 +1,8 @@
 from rest_framework import serializers
 
 from .models import (
-    Destination, Enquiry, Flight, ForumThread, NewsArticle, Retreat,
-    TeamMember,
+    Booking, Destination, Enquiry, Flight, ForumThread, NewsArticle,
+    Retreat, TeamMember,
 )
 
 
@@ -101,3 +101,14 @@ class FlightSerializer(serializers.ModelSerializer):
             'arrival_airport', 'departure_time', 'arrival_time',
             'price_per_person',
         ]
+
+
+class BookingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Booking
+        fields = [
+            'reference', 'retreat_slug', 'retreat_name', 'check_in',
+            'party_size', 'price_per_person', 'flights', 'total',
+            'contact_name', 'contact_email', 'status', 'created_at',
+        ]
+        read_only_fields = ['reference', 'total', 'status', 'created_at']
