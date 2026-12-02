@@ -3,27 +3,29 @@ import logoMark from '../assets/logo-mark.png'
 
 // Full-screen sign-in transition: the saffron mark pulses while three dots
 // bounce, then the overlay fades out to reveal the dashboard underneath.
+// `show` is turned into rendered state synchronously (during render) so the
+// overlay appears in the same paint as the navigation, never flashing the
+// dashboard underneath first.
 export default function LoadingTransition({ show }) {
-  const [mounted, setMounted] = useState(false)
+  const [prevShow, setPrevShow] = useState(show)
   const [leaving, setLeaving] = useState(false)
 
-  useEffect(() => {
-    if (show) {
-      setMounted(true)
-      setLeaving(false)
-      return
-    }
-    if (!mounted) return
-    // Fade out, then remove from the page so it doesn't block clicks.
-    setLeaving(true)
-    const timer = setTimeout(() => setMounted(false), 450)
-    return () => clearTimeout(timer)
-  }, [show, mounted])
+  // Adjust state during render so the overlay shows/hides without a one-frame gap.
+  if (prevShow !== show) {
+    setPrevShow(show)
+    setLeaving(!show)
+  }
 
-  if (!mounted) return null
+  useEffect(() => {
+    if (!leaving) return
+    const timer = setTimeout(() => setLeaving(false), 450)
+    return () => clearTimeout(timer)
+  }, [leaving])
+
+  if (!show && !leaving) return null
 
   return (
-    <div className={`loading-transition${leaving ? ' is-leaving' : ''}`} aria-live="polite">
+    <div className={`loading-transition${show ? '' : ' is-leaving'}`} aria-live="polite">
       <img src={logoMark} alt="Saffron Sanctuary" className="loading-transition__logo" />
       <div className="loading-transition__dots" aria-hidden="true">
         <span />

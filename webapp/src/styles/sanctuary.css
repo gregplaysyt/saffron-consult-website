@@ -206,7 +206,7 @@
 }
 
 .loading-transition__logo {
-  width: 88px;
+  width: 352px;
   height: auto;
   animation: lt-pulse 1.8s ease-in-out infinite;
 }
