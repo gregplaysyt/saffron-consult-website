@@ -1,12 +1,13 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 import Icon from './Icon.jsx'
+import logoColor from '../assets/logo-color.png'
 
-// The Sanctuary app has its own top bar, separate from the public site's
-// navbar, so the client area reads as its own product rather than a set of
-// pages bolted onto the marketing site.
+// The Sanctuary app has its own sidebar, separate from the marketing site's
+// navbar, so the client area is its own product rather than pages bolted on.
 const APP_LINKS = [
   { label: 'Dashboard', to: '/app', icon: 'grid', end: true },
+  { label: 'Discover retreats', to: '/retreats', icon: 'compass' },
   { label: 'My trips', to: '/app/trips', icon: 'calendar' },
   { label: 'Messages', to: '/app/messages', icon: 'mail' },
   { label: 'Wellness', to: '/app/wellness', icon: 'heart' },
@@ -16,21 +17,20 @@ export default function AppShell() {
   const { signOut } = useAuth()
 
   return (
-    <div className="app-shell">
-      <header className="app-shell__bar">
-        <Link to="/app" className="app-shell__brand">
-          <span className="app-shell__mark">S</span>
-          <span className="app-shell__name">Saffron Sanctuary</span>
+    <div className="sanctuary">
+      <aside className="sanctuary__side">
+        <Link to="/app" className="sanctuary__brand">
+          <img src={logoColor} alt="Saffron Sanctuary" className="sanctuary__logo" />
         </Link>
 
-        <nav className="app-shell__nav" aria-label="Sanctuary">
+        <nav className="sanctuary__nav" aria-label="Sanctuary">
           {APP_LINKS.map((item) => (
             <NavLink
               key={item.label}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `app-shell__link${isActive ? ' is-active' : ''}`
+                `sanctuary__link${isActive ? ' is-active' : ''}`
               }
             >
               <Icon name={item.icon} size={18} />
@@ -39,18 +39,18 @@ export default function AppShell() {
           ))}
         </nav>
 
-        <div className="app-shell__actions">
-          <Link to="/" className="app-shell__back">
+        <div className="sanctuary__foot">
+          <a href="../" className="sanctuary__back">
             <Icon name="arrowLeft" size={16} />
-            <span className="app-shell__back-label">Back to website</span>
-          </Link>
-          <button type="button" className="btn btn--primary btn--sm" onClick={signOut}>
+            Back to website
+          </a>
+          <button type="button" className="sanctuary__signout" onClick={signOut}>
             Sign out
           </button>
         </div>
-      </header>
+      </aside>
 
-      <main className="app-shell__main">
+      <main className="sanctuary__main">
         <Outlet />
       </main>
     </div>

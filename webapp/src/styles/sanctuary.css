@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Saffron Sanctuary - app shell sidebar
+   Self-contained layout for the client area. The marketing site has its own
+   navbar; this sidebar makes the app feel like a separate product.
+   ========================================================================== */
+
+.sanctuary {
+  display: flex;
+  min-height: 100vh;
+  background: #edeff4;
+  color: #111827;
+  font-family: 'Lato', sans-serif;
+}
+
+.sanctuary__side {
+  width: 250px;
+  flex: 0 0 250px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.sanctuary__brand {
+  display: block;
+  padding: 0 8px;
+}
+
+.sanctuary__logo {
+  height: 42px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.sanctuary__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sanctuary__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sanctuary__link:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.sanctuary__link.is-active {
+  background: #fdeee2;
+  color: #1e2a5a;
+}
+
+.sanctuary__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sanctuary__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.sanctuary__back:hover {
+  color: #1e2a5a;
+}
+
+.sanctuary__signout {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #1e2a5a;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.sanctuary__signout:hover {
+  border-color: #1e2a5a;
+}
+
+.sanctuary__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 32px 40px 48px;
+}
+
+/* Stack the sidebar on small screens; links become a scrollable row. */
+@media (max-width: 860px) {
+  .sanctuary {
+    flex-direction: column;
+  }
+
+  .sanctuary__side {
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    position: static;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .sanctuary__brand {
+    padding: 0;
+  }
+
+  .sanctuary__nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .sanctuary__link {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .sanctuary__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+  }
+
+  .sanctuary__main {
+    padding: 20px 16px 40px;
+  }
+}

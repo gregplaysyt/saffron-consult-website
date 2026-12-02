@@ -1,0 +1,48 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import AppShell from './components/AppShell.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import Retreats from './pages/Retreats.jsx'
+import RetreatDetail from './pages/RetreatDetail.jsx'
+import BookRetreat from './pages/BookRetreat.jsx'
+import CartPage from './pages/CartPage.jsx'
+import Flights from './pages/Flights.jsx'
+import Checkout from './pages/Checkout.jsx'
+import Confirmation from './pages/Confirmation.jsx'
+import MyBookings from './pages/MyBookings.jsx'
+import Consultation from './pages/Consultation.jsx'
+import Messages from './pages/Messages.jsx'
+import Conversation from './pages/Conversation.jsx'
+import WellnessPlan from './pages/WellnessPlan.jsx'
+import TripPortal from './pages/TripPortal.jsx'
+
+export default function App() {
+  return (
+    <Routes>
+      {/* Auth screens sit outside the sidebar (not signed in yet). */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Everything else lives inside the Sanctuary sidebar shell. */}
+      <Route element={<AppShell />}>
+        <Route path="/" element={<Navigate to="/app" replace />} />
+        <Route path="/retreats" element={<Retreats />} />
+        <Route path="/retreats/:slug" element={<RetreatDetail />} />
+        <Route path="/book/:slug" element={<BookRetreat />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/flights" element={<Flights />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/confirmation/:reference" element={<Confirmation />} />
+        <Route path="/app" element={<Dashboard />} />
+        <Route path="/app/trips" element={<MyBookings />} />
+        <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
+        <Route path="/app/trips/:reference/portal" element={<TripPortal />} />
+        <Route path="/app/messages" element={<Messages />} />
+        <Route path="/app/messages/:reference" element={<Conversation />} />
+        <Route path="/app/wellness" element={<WellnessPlan />} />
+        <Route path="*" element={<Navigate to="/app" replace />} />
+      </Route>
+    </Routes>
+  )
+}

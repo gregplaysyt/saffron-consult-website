@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { useAuth } from '../auth.jsx'
 import Icon from './Icon.jsx'
 import logoColor from '../assets/logo-color.png'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Retreats', to: '/retreats' },
   { label: 'Destinations', to: '/destinations' },
   { label: 'Journal', to: '/travel-news' },
   { label: 'Forum', to: '/forum' },
@@ -14,8 +12,12 @@ const NAV_LINKS = [
   { label: 'Contact', to: '/contact' },
 ]
 
+// The client area (booking, accounts, chat) lives in a separate app at
+// "sanctuary/". These are plain links, not react-router routes, so they leave
+// this marketing site entirely.
+const SANCTUARY_URL = 'sanctuary/'
+
 export default function Navbar() {
-  const { user, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -51,20 +53,12 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          {user ? (
-            <div className="nav__account">
-              <Link to="/app" className="nav__link" onClick={close}>
-                Open my Sanctuary
-              </Link>
-              <button type="button" className="btn btn--primary btn--sm nav__cta" onClick={() => { signOut(); close() }}>
-                Sign out
-              </button>
-            </div>
-          ) : (
-            <Link to="/login" className="btn btn--primary btn--sm nav__cta" onClick={close}>
-              Sign in
-            </Link>
-          )}
+          <a href={`${SANCTUARY_URL}#/retreats`} className="nav__link" onClick={close}>
+            Retreats
+          </a>
+          <a href={SANCTUARY_URL} className="btn btn--primary btn--sm nav__cta" onClick={close}>
+            Sign in
+          </a>
         </nav>
 
         <button
