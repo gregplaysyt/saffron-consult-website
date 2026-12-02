@@ -2114,6 +2114,16 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  text-decoration: none;
+}
+
+.dashboard__tile--link {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard__tile--link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(30, 42, 90, 0.13);
 }
 
 .dashboard__tile h3 {
@@ -2147,12 +2157,211 @@ ul {
   font-style: italic;
 }
 
+.dashboard__next {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(120deg, var(--navy), #27357a);
+  border-radius: var(--radius-card, 20px);
+  padding: 28px;
+  margin-bottom: 28px;
+  color: #fff;
+}
+
+.dashboard__next-icon {
+  flex-shrink: 0;
+  background: var(--orange);
+  color: #fff;
+}
+
+.dashboard__next-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard__next-kicker {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.dashboard__next h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.dashboard__next p {
+  opacity: 0.85;
+  font-size: 14px;
+  margin: 0;
+}
+
+.dashboard__trips {
+  margin-top: 32px;
+}
+
+.dashboard__trips h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--navy);
+  margin: 0 0 16px;
+}
+
+.dashboard__trips-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard__trip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border-radius: var(--radius-input);
+  padding: 16px 20px;
+  box-shadow: 0 4px 24px rgba(30, 42, 90, 0.06);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.dashboard__trip:hover {
+  transform: translateY(-2px);
+}
+
+.dashboard__trip-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dashboard__trip-body strong {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 15px;
+}
+
+.dashboard__trip-body span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard__trip-total {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 15px;
+}
+
+/* ---- Wellness plan ---- */
+.wellness {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.wellness__head h1 {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  color: var(--navy);
+  margin: 8px 0 6px;
+}
+
+.wellness__sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 28px;
+}
+
+.wellness__list {
+  display: grid;
+  gap: 20px;
+}
+
+.wellness__card {
+  background: var(--white);
+  border-radius: var(--radius-card, 20px);
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(30, 42, 90, 0.08);
+}
+
+.wellness__card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.wellness__card-head h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+
+.wellness__card-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.wellness__travellers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.wellness__traveller {
+  background: var(--surface);
+  border-radius: var(--radius-input);
+  padding: 16px;
+}
+
+.wellness__traveller strong {
+  display: block;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.wellness__traveller ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wellness__traveller li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.wellness__traveller li svg {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
 @media (max-width: 640px) {
   .auth__card {
     padding: 28px 20px;
   }
   .dashboard__head {
     flex-direction: column;
+  }
+  .dashboard__next {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
