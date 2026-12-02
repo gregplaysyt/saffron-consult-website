@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../auth.jsx'
 import Icon from './Icon.jsx'
 import logoColor from '../assets/logo-color.png'
 
@@ -13,6 +14,7 @@ const NAV_LINKS = [
 ]
 
 export default function Navbar() {
+  const { user, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -48,9 +50,20 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn--primary btn--sm nav__cta" onClick={close}>
-            Plan a retreat
-          </Link>
+          {user ? (
+            <div className="nav__account">
+              <Link to="/app" className="nav__link" onClick={close}>
+                My Saffron
+              </Link>
+              <button type="button" className="btn btn--primary btn--sm nav__cta" onClick={() => { signOut(); close() }}>
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link to="/login" className="btn btn--primary btn--sm nav__cta" onClick={close}>
+              Sign in
+            </Link>
+          )}
         </nav>
 
         <button

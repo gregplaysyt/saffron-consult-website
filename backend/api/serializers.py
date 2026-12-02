@@ -38,3 +38,43 @@ class EnquirySerializer(serializers.ModelSerializer):
         model = Enquiry
         fields = ['id', 'name', 'email', 'destination', 'travellers', 'budget', 'message']
         read_only_fields = ['id']
+
+
+# --- Auth ---
+
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+
+class UserSerializer(serializers.ModelSerializer):
+    name = serializers.CharField(source='first_name', read_only=True)
+
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'name']
+
+
+class RegisterSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=150)
+    email = serializers.EmailField()
+    password = serializers.CharField(min_length=8, write_only=True)
+
+    def validate_email(self, value):
+        email = value.strip().lower()
+        if User.objects.filter(username=email).exists():
+            raise serializers.ValidationError('An account with this email already exists.')
+        return email
+
+    def create(self, validated_data):
+        return User.objects.create_user(
+            username=validated_data['email'],
+            email=validated_data['email'],
+            password=validated_data['password'],
+            first_name=validated_data['name'],
+        )
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)

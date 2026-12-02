@@ -4,13 +4,16 @@ import ReactDOM from 'react-dom/client'
 // from a static host like GitHub Pages, which has no server to rewrite deep
 // links back to index.html.
 import { HashRouter } from 'react-router-dom'
+import { AuthProvider } from './auth.jsx'
 import App from './App.jsx'
 import './styles/global.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HashRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </HashRouter>
   </React.StrictMode>
 )

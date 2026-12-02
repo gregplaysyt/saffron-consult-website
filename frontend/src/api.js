@@ -337,3 +337,58 @@ export async function submitEnquiry(payload) {
 
   return submitViaFormSubmit(payload)
 }
+
+// --- Auth ---
+
+const TOKEN_KEY = 'saffron_token'
+
+export function getStoredToken() {
+  return localStorage.getItem(TOKEN_KEY)
+}
+
+export function setStoredToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token)
+  else localStorage.removeItem(TOKEN_KEY)
+}
+
+// Turn a DRF error object into the first human-readable message.
+function firstError(data, fallback) {
+  if (!data) return fallback
+  if (typeof data.detail === 'string') return data.detail
+  for (const key of ['email', 'password', 'name', 'non_field_errors']) {
+    const v = data[key]
+    if (Array.isArray(v) && v.length) return v[0]
+    if (typeof v === 'string' && v) return v
+  }
+  return fallback
+}
+
+export async function registerRequest({ name, email, password }) {
+  const res = await fetch(`${API_BASE}/auth/register/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, password }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(firstError(data, 'Could not create your account.'))
+  return data
+}
+
+export async function loginRequest({ email, password }) {
+  const res = await fetch(`${API_BASE}/auth/login/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(firstError(data, 'Incorrect email or password.'))
+  return data
+}
+
+export async function getMe(token) {
+  const res = await fetch(`${API_BASE}/auth/me/`, {
+    headers: { Authorization: `Token ${token}` },
+  })
+  if (!res.ok) throw new Error('Session expired.')
+  return await res.json()
+}
