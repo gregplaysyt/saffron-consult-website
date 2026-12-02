@@ -113,6 +113,24 @@
   padding: 32px 40px 48px;
 }
 
+/* Sidebar header: the brand sits beside a close button that only shows on
+   mobile (inside the drawer). On desktop this is just the brand. */
+.sanctuary__side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Mobile-only pieces are hidden on desktop. */
+.sanctuary__topbar,
+.sanctuary__scrim,
+.sanctuary__close-btn,
+.sanctuary__menu-btn,
+.sanctuary__bottom {
+  display: none;
+}
+
 /* Welcome / intro page (shown before entering the Sanctuary) -------------- */
 
 .welcome__back {
@@ -141,48 +159,135 @@
   margin-bottom: 24px;
 }
 
-/* Stack the sidebar on small screens; links become a scrollable row. */
+/* Mobile: the sidebar becomes a slide-out drawer, with a top bar for the
+   brand/menu button and a bottom navigation bar for quick switching. */
 @media (max-width: 860px) {
   .sanctuary {
     flex-direction: column;
   }
 
-  .sanctuary__side {
-    width: 100%;
-    flex: 0 0 auto;
-    height: auto;
-    position: static;
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px 16px;
-    border-right: 0;
+  /* Top bar: brand on the left, menu button on the right. */
+  .sanctuary__topbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 16px;
+    background: #ffffff;
     border-bottom: 1px solid #e5e7eb;
   }
 
-  .sanctuary__brand {
-    padding: 0;
+  .sanctuary__topbar .sanctuary__logo {
+    height: 34px;
   }
 
-  .sanctuary__nav {
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 4px;
-  }
-
-  .sanctuary__link {
-    padding: 8px 10px;
-    white-space: nowrap;
-  }
-
-  .sanctuary__foot {
-    flex-direction: row;
+  .sanctuary__menu-btn,
+  .sanctuary__close-btn {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #1e2a5a;
+    cursor: pointer;
+  }
+
+  .sanctuary__menu-btn:active,
+  .sanctuary__close-btn:active {
+    background: #f3f4f6;
+  }
+
+  /* Drawer: the desktop sidebar slides in from the left. */
+  .sanctuary__side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    width: 280px;
+    max-width: 82vw;
+    height: 100vh;
+    flex: 0 0 auto;
+    padding: 16px;
+    border-right: 1px solid #e5e7eb;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sanctuary__side.is-open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(17, 24, 39, 0.18);
+  }
+
+  .sanctuary__side-head {
+    margin-bottom: 12px;
+  }
+
+  .sanctuary__side-head .sanctuary__logo {
+    height: 34px;
+  }
+
+  /* Dim layer behind the open drawer. */
+  .sanctuary__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(17, 24, 39, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .sanctuary__scrim.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .sanctuary__main {
-    padding: 20px 16px 40px;
+    padding: 20px 16px 96px;
+  }
+
+  /* Bottom navigation: five fixed tabs with an icon and a short label. */
+  .sanctuary__bottom {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .sanctuary__bottom-link {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 2px 10px;
+    color: #9ca3af;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .sanctuary__bottom-link:hover {
+    color: #1e2a5a;
+  }
+
+  .sanctuary__bottom-link.is-active {
+    color: #f68b3c;
   }
 }
 
