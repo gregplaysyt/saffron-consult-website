@@ -1376,9 +1376,27 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .stats-strip,
+  /* Keep the counters in a compact row on phones instead of one tall
+     stacked column, and shrink the numbers so they read cleanly. */
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 24px 20px;
+  }
+
   .stats-strip--about {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .stat__value {
+    font-size: 28px;
+  }
+
+  .stat__label {
+    font-size: 13px;
+    margin-top: 4px;
   }
 
   .footer__grid {
