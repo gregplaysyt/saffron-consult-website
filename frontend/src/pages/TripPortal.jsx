@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { getBooking } from '../api.js'
 import Icon from '../components/Icon.jsx'
 import '../styles/portal.css'
@@ -30,14 +30,6 @@ const ngn = new Intl.NumberFormat('en-NG', {
   maximumFractionDigits: 0,
 })
 const formatNgn = (n) => ngn.format(n)
-
-const NAV_ITEMS = [
-  { label: 'Overview', to: '/app', icon: 'grid' },
-  { label: 'Discover', to: '/retreats', icon: 'compass' },
-  { label: 'My bookings', to: '/app/trips', icon: 'calendar' },
-  { label: 'Saved trips', to: '/app/trips', icon: 'heart' },
-  { label: 'Messages', to: '/app/messages', icon: 'mail' },
-]
 
 const TABS = [
   { key: 'itinerary', label: 'Itinerary' },
@@ -164,38 +156,12 @@ export default function TripPortal() {
   })
 
   return (
-    <div className="portal">
-      <aside className="portal-sidebar">
-        <div className="portal-brand">
-          <span className="portal-brand__mark">S</span>
-          <span className="portal-brand__name">Saffron Consult</span>
-        </div>
-
-        <nav className="portal-nav" aria-label="Portal">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.to}
-              className={({ isActive }) =>
-                `portal-nav__link${isActive ? ' is-active' : ''}`
-              }
-            >
-              <Icon name={item.icon} size={18} />
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="portal-help">
-          <p className="portal-help__title">Need a hand?</p>
-          <p className="portal-help__text">Yara replies within about 2 hours.</p>
-          <Link to="/app/messages" className="portal-help__link">
-            Message Yara <Icon name="arrowRight" size={14} />
-          </Link>
-        </div>
-      </aside>
-
+    <div className="portal portal--page">
       <main className="portal-main">
+        <Link to="/app/trips" className="portal-back">
+          <Icon name="arrowLeft" size={16} /> Back to my trips
+        </Link>
+
         <header className="portal-header">
           <div className="portal-header__top">
             <div className="portal-header__ref">

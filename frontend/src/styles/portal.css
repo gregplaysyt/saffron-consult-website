@@ -781,3 +781,26 @@
     display: none;
   }
 }
+
+
+/* Page layout (no sidebar), used inside the Sanctuary app shell ----------- */
+
+.portal--page {
+  display: block;
+  min-height: auto;
+}
+
+.portal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--portal-muted);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.portal-back:hover {
+  color: var(--portal-navy);
+}

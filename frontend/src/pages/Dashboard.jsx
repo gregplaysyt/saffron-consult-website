@@ -37,7 +37,7 @@ function nextStepFor(booking) {
 }
 
 export default function Dashboard() {
-  const { user, loading, signOut } = useAuth()
+  const { user, loading } = useAuth()
   const [bookings, setBookings] = useState(null)
 
   useEffect(() => {
@@ -72,9 +72,6 @@ export default function Dashboard() {
               <h1>Welcome back, {user.name?.split(' ')[0] || 'traveller'}.</h1>
               <p>Plan, book and manage your wellness travel here.</p>
             </div>
-            <button type="button" className="btn btn--navy" onClick={signOut}>
-              Sign out
-            </button>
           </div>
 
           {primary && next ? (

@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Outlet, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import AppShell from './components/AppShell.jsx'
 import Home from './pages/Home.jsx'
 import Destinations from './pages/Destinations.jsx'
 import News from './pages/News.jsx'
@@ -48,6 +49,20 @@ function ScrollManager() {
   return null
 }
 
+// The public site: marketing pages and the booking flow share this chrome.
+function PublicLayout() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Outlet />
+      </main>
+      <BackToTop />
+      <Footer />
+    </>
+  )
+}
+
 export default function App() {
   useEffect(() => {
     initReveal()
@@ -56,9 +71,9 @@ export default function App() {
   return (
     <>
       <ScrollManager />
-      <Navbar />
-      <main>
-        <Routes>
+      <Routes>
+        {/* Public marketing site + booking flow */}
+        <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/travel-news" element={<News />} />
@@ -68,13 +83,6 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/app" element={<Dashboard />} />
-          <Route path="/app/trips" element={<MyBookings />} />
-          <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
-          <Route path="/app/messages" element={<Messages />} />
-          <Route path="/app/messages/:reference" element={<Conversation />} />
-          <Route path="/app/wellness" element={<WellnessPlan />} />
-          <Route path="/app/trips/:reference/portal" element={<TripPortal />} />
           <Route path="/retreats" element={<Retreats />} />
           <Route path="/retreats/:slug" element={<RetreatDetail />} />
           <Route path="/book/:slug" element={<BookRetreat />} />
@@ -83,10 +91,19 @@ export default function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/confirmation/:reference" element={<Confirmation />} />
           <Route path="*" element={<Home />} />
-        </Routes>
-      </main>
-      <BackToTop />
-      <Footer />
+        </Route>
+
+        {/* The Sanctuary client app, with its own navigation */}
+        <Route path="/app" element={<AppShell />}>
+          <Route index element={<Dashboard />} />
+          <Route path="trips" element={<MyBookings />} />
+          <Route path="trips/:reference/consultation" element={<Consultation />} />
+          <Route path="trips/:reference/portal" element={<TripPortal />} />
+          <Route path="messages" element={<Messages />} />
+          <Route path="messages/:reference" element={<Conversation />} />
+          <Route path="wellness" element={<WellnessPlan />} />
+        </Route>
+      </Routes>
     </>
   )
 }

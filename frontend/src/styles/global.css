@@ -3570,3 +3570,141 @@ ul {
 @media (max-width: 640px) {
   .dashboard__staff { flex-wrap: wrap; }
 }
+
+
+/* ==========================================================================
+   Saffron Sanctuary app shell (separate client-area navigation)
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+}
+
+.app-shell__bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.app-shell__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.app-shell__name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.app-shell__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.app-shell__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app-shell__link:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.app-shell__link.is-active {
+  background: var(--orange-tint);
+  color: var(--navy);
+}
+
+.app-shell__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.app-shell__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-shell__back:hover {
+  color: var(--navy);
+}
+
+.app-shell__main {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 860px) {
+  .app-shell__bar {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .app-shell__name {
+    display: none;
+  }
+
+  .app-shell__nav {
+    margin-left: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .app-shell__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-shell__back-label {
+    display: none;
+  }
+}
