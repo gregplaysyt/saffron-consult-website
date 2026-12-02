@@ -4,17 +4,18 @@ import { getBooking } from '../api.js'
 import Icon from '../components/Icon.jsx'
 import '../styles/portal.css'
 
-// Demo booking used when the backend is offline or no matching booking is
-// found, so the portal always renders something sensible.
+// Fallback booking used when the backend is offline and the reference is not
+// in local storage, so the portal still renders something sensible. It mirrors
+// the demo booking seeded on demo sign-in (Ocean Calm Retreat).
 const DEMO_BOOKING = {
-  reference: 'SC-2481',
-  retreat_name: 'Marrakech Hammam and Stillness',
-  check_in: '2026-04-02',
-  party_size: 2,
-  total: 10368000,
+  reference: 'SFN-DEMO01',
+  retreat_name: 'Ocean Calm Retreat',
+  check_in: '2026-11-06',
+  party_size: 1,
+  total: 185000,
   status: 'confirmed',
-  contact_name: 'Nia Mensah',
-  location: 'Palmeraie, Marrakech',
+  contact_name: 'Demo Traveller',
+  location: 'Lekki, Lagos',
 }
 
 const ACTIVITY_LABEL = {
@@ -47,17 +48,17 @@ const TABS = [
 ]
 
 const DAYS = [
-  { day: 'Day 01', title: 'Arrival & settle in', desc: 'Airport transfer to the riad, mint tea on arrival and a quiet first evening.' },
-  { day: 'Day 02', title: 'Hammam ritual & rest', desc: 'A traditional hammam ritual in the morning, then an unhurried afternoon by the pool.' },
-  { day: 'Day 03', title: 'Morning meditation', desc: 'Guided meditation in the courtyard before a slow, long breakfast.' },
-  { day: 'Day 04', title: 'Atlas day trip', desc: 'A gentle drive into the Atlas foothills with lunch at a family-run farm.' },
+  { day: 'Day 01', title: 'Arrival & settle in', desc: 'Transfer to the retreat, a welcome drink on arrival and a quiet first evening.' },
+  { day: 'Day 02', title: 'Wellness ritual & rest', desc: 'A gentle morning session, then an unhurried afternoon by the pool or garden.' },
+  { day: 'Day 03', title: 'Morning meditation', desc: 'Guided meditation before a slow, long breakfast.' },
+  { day: 'Day 04', title: 'A slow excursion', desc: 'An easy outing nearby, with lunch at a quiet local spot.' },
   { day: 'Day 05', title: 'Slow morning & departure', desc: 'A long breakfast and an unhurried checkout before your transfer.' },
 ]
 
 const DOCUMENTS = [
-  { title: 'Passport', meta: 'Nia Mensah', status: 'Ready', statusKey: 'ready', icon: 'document' },
+  { title: 'Passport', meta: 'Valid for the full stay', status: 'Ready', statusKey: 'ready', icon: 'document' },
   { title: 'Travel insurance', meta: 'Covers the full stay', status: 'Ready', statusKey: 'ready', icon: 'shield' },
-  { title: 'Visa', meta: 'Entry requirements for Morocco', status: 'Needs attention', statusKey: 'attention', icon: 'globe' },
+  { title: 'Visa', meta: 'Entry requirements for your trip', status: 'Needs attention', statusKey: 'attention', icon: 'globe' },
   { title: 'Emergency contacts', meta: 'Who to reach in an emergency', status: 'Pending', statusKey: 'pending', icon: 'phone' },
 ]
 
@@ -246,7 +247,7 @@ export default function TripPortal() {
               <div className="portal-panel__head">
                 <div>
                   <h2>Day by day</h2>
-                  <p>Confirmed with the riad on 4 February 2026</p>
+                  <p>Confirmed with the retreat for your stay</p>
                 </div>
                 <button type="button" className="portal-btn portal-btn--ghost">
                   <Icon name="download" size={16} /> Download
@@ -279,7 +280,7 @@ export default function TripPortal() {
                 <p className="portal-pay__amount">{formatNgn(balance)}</p>
                 <p className="portal-pay__due">Due 17 March 2026</p>
                 <p className="portal-pay__note">
-                  Pay in full to keep the north courtyard suite. Free cancellation until 3 March.
+                  Pay in full to keep your suite. Free cancellation until 3 March.
                 </p>
                 <button type="button" className="portal-btn portal-btn--primary">
                   See plan <Icon name="arrowRight" size={16} />

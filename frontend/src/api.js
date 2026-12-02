@@ -556,11 +556,18 @@ export async function getBooking(reference) {
   try {
     res = await fetch(`${API_BASE}/bookings/${reference}/`)
   } catch {
+    // Backend unreachable (GitHub Pages): use the locally saved booking.
     const booking = readLocalBookings()[reference]
     if (booking) return booking
     throw new Error('Booking not found.')
   }
-  if (!res.ok) throw new Error('Booking not found.')
+  if (!res.ok) {
+    // A 404 also means the backend can't serve this booking (e.g. the demo
+    // booking only lives in the browser), so fall back to local storage.
+    const booking = readLocalBookings()[reference]
+    if (booking) return booking
+    throw new Error('Booking not found.')
+  }
   return await res.json()
 }
 
