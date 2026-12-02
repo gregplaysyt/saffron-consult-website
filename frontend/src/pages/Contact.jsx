@@ -73,6 +73,13 @@ export default function Contact() {
       return
     }
 
+    const required = ['name', 'email', 'destination', 'travellers', 'budget', 'message']
+    if (required.some((field) => !String(form[field] || '').trim())) {
+      setStatus('error')
+      setErrorMessage('Please fill in every field so we can plan your retreat.')
+      return
+    }
+
     setStatus('sending')
     setErrorMessage('')
 

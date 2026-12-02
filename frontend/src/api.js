@@ -288,26 +288,52 @@ export function getTeam() {
   return fetchJson('/team/', FALLBACK_TEAM)
 }
 
-export async function submitEnquiry(payload) {
-  const res = await fetch(`${API_BASE}/enquiries/`, {
+// The inbox that receives enquiry emails. FormSubmit (see below) forwards
+// submissions to this address; it needs no signup or API key, only the email.
+const ENQUIRY_EMAIL = 'info@saffronconsult.com'
+
+// Send the enquiry to the free FormSubmit service, which emails it onward.
+// Used as a fallback on GitHub Pages, where there is no backend to save it.
+async function submitViaFormSubmit(payload) {
+  const res = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      ...payload,
+      _subject: `New enquiry from ${payload.name || 'the Saffron website'}`,
+      _template: 'table',
+      _captcha: 'false',
+    }),
   })
 
-  let data = {}
-  try {
-    data = await res.json()
-  } catch {
-    // Non-JSON error responses are handled below with a generic message.
-  }
-
-  if (!res.ok) {
-    const error = new Error('The enquiry could not be sent.')
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || data.success !== 'true') {
+    const error = new Error(data.message || 'The enquiry could not be sent.')
     error.status = res.status
-    error.fieldErrors = data
     throw error
   }
-
   return data
+}
+
+export async function submitEnquiry(payload) {
+  // Prefer the Django backend when it is running (local development saves to
+  // the database and admin). On GitHub Pages it does not exist, so the
+  // request fails and we fall back to emailing the enquiry instead.
+  try {
+    const res = await fetch(`${API_BASE}/enquiries/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (res.ok) {
+      return await res.json()
+    }
+  } catch {
+    // Backend unreachable; fall through to the email fallback.
+  }
+
+  return submitViaFormSubmit(payload)
 }
