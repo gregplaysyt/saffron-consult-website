@@ -1322,7 +1322,7 @@ ul {
   .nav__links {
     display: none;
     position: absolute;
-    top: 80px;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
