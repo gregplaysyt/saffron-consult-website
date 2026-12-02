@@ -80,10 +80,10 @@ export default function Home() {
               baths and quiet places - so you come home rested instead of tired.
             </p>
             <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
-              <button type="button" className="btn btn--primary" onClick={() => startPlanning()}>
+              <Link to="/retreats" className="btn btn--primary">
                 Plan my retreat
                 <Icon name="arrowRight" size={18} />
-              </button>
+              </Link>
               <Link to="/destinations" className="btn btn--ghost">
                 Explore destinations
               </Link>

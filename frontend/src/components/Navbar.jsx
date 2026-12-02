@@ -6,6 +6,7 @@ import logoColor from '../assets/logo-color.png'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'Retreats', to: '/retreats' },
   { label: 'Destinations', to: '/destinations' },
   { label: 'Journal', to: '/travel-news' },
   { label: 'Forum', to: '/forum' },
