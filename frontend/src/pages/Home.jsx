@@ -80,7 +80,7 @@ export default function Home() {
               baths and quiet places - so you come home rested instead of tired.
             </p>
             <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
-              <a href="sanctuary/#/retreats" className="btn btn--primary">
+              <a href="sanctuary/" className="btn btn--primary">
                 Plan my retreat
                 <Icon name="arrowRight" size={18} />
               </a>
