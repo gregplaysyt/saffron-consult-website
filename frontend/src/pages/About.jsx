@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getTeam } from '../api.js'
 import Stat from '../components/Stat.jsx'
+import RatingStars from '../components/RatingStars.jsx'
 import TeamCard from '../components/TeamCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
@@ -46,7 +47,7 @@ export default function About() {
           <div className="stats-strip stats-strip--about reveal">
             <Stat value="14" label="years" />
             <Stat value="38" label="countries" />
-            <Stat value="4.9/5" label="rating" />
+            <RatingStars value={4.9} label="rating" />
           </div>
         </div>
       </section>
