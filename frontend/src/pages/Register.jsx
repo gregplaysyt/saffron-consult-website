@@ -38,8 +38,8 @@ export default function Register() {
       <div className="container">
         <div className="auth__card">
           <div className="auth__head">
-            <span className="eyebrow">Join Saffron</span>
-            <h1>Create your account</h1>
+            <span className="eyebrow">The Saffron Sanctuary</span>
+            <h1>Begin your journey</h1>
             <p>Book retreats, talk to consultants and manage every trip in one place.</p>
           </div>
 

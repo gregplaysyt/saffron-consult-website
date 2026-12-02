@@ -36,8 +36,8 @@ export default function Login() {
       <div className="container">
         <div className="auth__card">
           <div className="auth__head">
-            <span className="eyebrow">Welcome back</span>
-            <h1>Sign in to Saffron</h1>
+            <span className="eyebrow">The Saffron Sanctuary</span>
+            <h1>Welcome back to your portal</h1>
             <p>Pick up your trips, messages and payments where you left off.</p>
           </div>
 
@@ -82,7 +82,7 @@ export default function Login() {
           </button>
 
           <p className="auth__foot">
-            New to Saffron?{' '}
+            New to the Sanctuary?{' '}
             <Link to="/register" className="auth__link">Create an account</Link>
           </p>
         </div>

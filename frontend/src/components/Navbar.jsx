@@ -53,7 +53,7 @@ export default function Navbar() {
           {user ? (
             <div className="nav__account">
               <Link to="/app" className="nav__link" onClick={close}>
-                My Saffron
+                My Sanctuary
               </Link>
               <button type="button" className="btn btn--primary btn--sm nav__cta" onClick={() => { signOut(); close() }}>
                 Sign out
