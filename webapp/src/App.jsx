@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './auth.jsx'
 import { initReveal } from './reveal.js'
 import LoadingTransition from './components/LoadingTransition.jsx'
@@ -25,6 +25,7 @@ import Settings from './pages/Settings.jsx'
 
 export default function App() {
   const { transitioning } = useAuth()
+  const location = useLocation()
 
   // Start the scroll-reveal observer so cards that use `.reveal` (retreats,
   // detail panels) fade in instead of staying hidden at opacity 0.
@@ -34,6 +35,7 @@ export default function App() {
 
   return (
     <>
+      <div className="page-enter" key={location.pathname}>
       <Routes>
       {/* Intro + auth screens sit outside the sidebar. */}
       <Route path="/" element={<Welcome />} />
@@ -60,6 +62,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Route>
       </Routes>
+      </div>
       <LoadingTransition show={transitioning} />
     </>
   )
