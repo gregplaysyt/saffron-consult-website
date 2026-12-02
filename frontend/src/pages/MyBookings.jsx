@@ -49,7 +49,7 @@ export default function MyBookings() {
           ) : (
             <div className="trips__list">
               {bookings.map((b) => (
-                <Link to={`/app/trips/${b.reference}`} className="trip-card" key={b.reference}>
+                <Link to={`/app/trips/${b.reference}/portal`} className="trip-card" key={b.reference}>
                   <div className="trip-card__top">
                     <span className={`trip-card__badge trip-card__badge--${b.status}`}>
                       {b.status === 'confirmed' ? 'Confirmed' : 'Pending'}

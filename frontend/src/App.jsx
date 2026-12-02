@@ -20,19 +20,11 @@ import Flights from './pages/Flights.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Confirmation from './pages/Confirmation.jsx'
 import MyBookings from './pages/MyBookings.jsx'
-import BookingDetail from './pages/BookingDetail.jsx'
 import Consultation from './pages/Consultation.jsx'
 import Messages from './pages/Messages.jsx'
 import Conversation from './pages/Conversation.jsx'
 import WellnessPlan from './pages/WellnessPlan.jsx'
 import TripPortal from './pages/TripPortal.jsx'
-import AccountSettings from './pages/AccountSettings.jsx'
-import ForgotPassword from './pages/ForgotPassword.jsx'
-import Notifications from './pages/Notifications.jsx'
-import AdminDashboard from './pages/admin/AdminDashboard.jsx'
-import AdminBookings from './pages/admin/AdminBookings.jsx'
-import AdminRetreats from './pages/admin/AdminRetreats.jsx'
-import AdminConsultants from './pages/admin/AdminConsultants.jsx'
 import { initReveal } from './reveal.js'
 import BackToTop from './components/BackToTop.jsx'
 
@@ -78,19 +70,11 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/app" element={<Dashboard />} />
           <Route path="/app/trips" element={<MyBookings />} />
-          <Route path="/app/trips/:reference" element={<BookingDetail />} />
           <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
           <Route path="/app/messages" element={<Messages />} />
           <Route path="/app/messages/:reference" element={<Conversation />} />
           <Route path="/app/wellness" element={<WellnessPlan />} />
           <Route path="/app/trips/:reference/portal" element={<TripPortal />} />
-          <Route path="/app/settings" element={<AccountSettings />} />
-          <Route path="/app/notifications" element={<Notifications />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/bookings" element={<AdminBookings />} />
-          <Route path="/admin/retreats" element={<AdminRetreats />} />
-          <Route path="/admin/consultants" element={<AdminConsultants />} />
           <Route path="/retreats" element={<Retreats />} />
           <Route path="/retreats/:slug" element={<RetreatDetail />} />
           <Route path="/book/:slug" element={<BookRetreat />} />

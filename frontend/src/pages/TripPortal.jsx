@@ -17,6 +17,12 @@ const DEMO_BOOKING = {
   location: 'Palmeraie, Marrakech',
 }
 
+const ACTIVITY_LABEL = {
+  gentle: 'Gentle',
+  moderate: 'Moderate',
+  active: 'Active',
+}
+
 const ngn = new Intl.NumberFormat('en-NG', {
   style: 'currency',
   currency: 'NGN',
@@ -37,6 +43,7 @@ const TABS = [
   { key: 'payments', label: 'Payments' },
   { key: 'documents', label: 'Documents' },
   { key: 'travellers', label: 'Travellers' },
+  { key: 'wellness', label: 'Wellness' },
 ]
 
 const DAYS = [
@@ -143,6 +150,8 @@ export default function TripPortal() {
   const total = Number(booking.total) || 0
   const balance = total * 0.9
   const deposit = total - balance
+  const forms = booking.consultation_forms || []
+  const consultationDone = booking.consultation_status === 'submitted'
 
   const travellers = Array.from({ length: Math.min(partySize, 2) }, (_, i) => {
     const base = TRAVELLERS[i] || TRAVELLERS[0]
@@ -369,6 +378,42 @@ export default function TripPortal() {
                   </div>
                 ))}
               </div>
+            </>
+          )}
+
+          {tab === 'wellness' && (
+            <>
+              <div className="portal-panel__head">
+                <div>
+                  <h2>Wellness questionnaire</h2>
+                  <p>How each traveller likes to rest, so we can tailor the trip.</p>
+                </div>
+              </div>
+
+              {consultationDone ? (
+                forms.length > 0 ? (
+                  <div className="portal-consult">
+                    {forms.map((f) => (
+                      <div className="portal-consult__row" key={f.traveler_index}>
+                        <strong>Traveller {f.traveler_index + 1}</strong>
+                        <span>{ACTIVITY_LABEL[f.activity_level] || f.activity_level} activity</span>
+                        <span>{f.dietary_requirements ? `Diet: ${f.dietary_requirements}` : 'No dietary notes'}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="portal-consult__empty">Your preferences are saved.</p>
+                )
+              ) : (
+                <div className="portal-consult">
+                  <p className="portal-consult__empty">
+                    Tell us a little about each traveller so we can shape the retreat around you.
+                  </p>
+                  <Link to={`/app/trips/${reference}/consultation`} className="portal-btn portal-btn--primary">
+                    Complete questionnaire <Icon name="arrowRight" size={16} />
+                  </Link>
+                </div>
+              )}
             </>
           )}
         </div>

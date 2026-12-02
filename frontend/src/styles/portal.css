@@ -654,6 +654,42 @@
   color: var(--portal-ink);
 }
 
+/* Wellness questionnaire ------------------------------------------------- */
+
+.portal-consult {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portal-consult__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--portal-border);
+  border-radius: 12px;
+}
+
+.portal-consult__row strong {
+  font-family: var(--portal-font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--portal-navy);
+}
+
+.portal-consult__row span {
+  font-size: 14px;
+  color: var(--portal-muted);
+}
+
+.portal-consult__empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--portal-muted);
+}
+
 /* Responsive ------------------------------------------------------------ */
 
 @media (max-width: 860px) {
