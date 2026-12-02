@@ -74,7 +74,7 @@ export default function Settings() {
       <div className="container">
         <form className="settings" onSubmit={onSubmit}>
           <div className="settings__head">
-            <span className="eyebrow">The Saffron Sanctuary</span>
+            <span className="eyebrow">Saffron Consult Portal</span>
             <h1>Settings</h1>
             <p className="settings__sub">
               Tune your profile and how the Sanctuary works for you. Everything saves

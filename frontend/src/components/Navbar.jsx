@@ -20,6 +20,11 @@ const SANCTUARY_URL = 'sanctuary/'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  // Both apps share a browser origin, so the marketing navbar can read the
+  // client app's sign-in token and swap the button to "Open portal".
+  const [signedIn, setSignedIn] = useState(() => {
+    try { return Boolean(localStorage.getItem('saffron_token')) } catch { return false }
+  })
 
   useEffect(() => {
     function onScroll() {
@@ -27,7 +32,16 @@ export default function Navbar() {
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+
+    function onStorage() {
+      try { setSignedIn(Boolean(localStorage.getItem('saffron_token'))) } catch { /* ignore */ }
+    }
+    window.addEventListener('storage', onStorage)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('storage', onStorage)
+    }
   }, [])
 
   function close() {
@@ -57,7 +71,7 @@ export default function Navbar() {
             Retreats
           </a>
           <a href={SANCTUARY_URL} className="btn btn--primary btn--sm nav__cta" onClick={close}>
-            Sign in
+            {signedIn ? 'Open portal' : 'Sign in'}
           </a>
         </nav>
 

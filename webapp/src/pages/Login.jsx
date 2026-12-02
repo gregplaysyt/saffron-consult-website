@@ -39,7 +39,7 @@ export default function Login() {
         </Link>
         <div className="auth__card">
           <div className="auth__head">
-            <span className="eyebrow">The Saffron Sanctuary</span>
+            <span className="eyebrow">Saffron Consult Portal</span>
             <h1>Welcome back to your portal</h1>
             <p>Pick up your trips, messages and payments where you left off.</p>
           </div>

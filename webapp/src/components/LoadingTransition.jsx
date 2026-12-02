@@ -26,13 +26,13 @@ export default function LoadingTransition({ show }) {
 
   return (
     <div className={`loading-transition${show ? '' : ' is-leaving'}`} aria-live="polite">
-      <img src={logoMark} alt="Saffron Sanctuary" className="loading-transition__logo" />
+      <img src={logoMark} alt="Saffron Consult Portal" className="loading-transition__logo" />
       <div className="loading-transition__dots" aria-hidden="true">
         <span />
         <span />
         <span />
       </div>
-      <p className="loading-transition__text">Preparing your sanctuary...</p>
+      <p className="loading-transition__text">Preparing your portal...</p>
     </div>
   )
 }

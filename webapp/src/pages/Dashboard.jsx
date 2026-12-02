@@ -68,7 +68,7 @@ export default function Dashboard() {
         <div className="dashboard">
           <div className="dashboard__head">
             <div>
-              <span className="eyebrow">The Saffron Sanctuary</span>
+              <span className="eyebrow">Saffron Consult Portal</span>
               <h1>Welcome back, {user.name?.split(' ')[0] || 'traveller'}.</h1>
               <p>Plan, book and manage your wellness travel here.</p>
             </div>

@@ -29,7 +29,7 @@ export default function AppShell() {
       {/* Mobile top bar: logo plus a menu button that opens the side drawer. */}
       <header className="sanctuary__topbar">
         <Link to="/app" className="sanctuary__brand">
-          <img src={logoColor} alt="Saffron Sanctuary" className="sanctuary__logo" />
+          <img src={logoColor} alt="Saffron Consult Portal" className="sanctuary__logo" />
         </Link>
         <button
           type="button"
@@ -52,7 +52,7 @@ export default function AppShell() {
       <aside className={`sanctuary__side${menuOpen ? ' is-open' : ''}`}>
         <div className="sanctuary__side-head">
           <Link to="/app" className="sanctuary__brand">
-            <img src={logoColor} alt="Saffron Sanctuary" className="sanctuary__logo" />
+            <img src={logoColor} alt="Saffron Consult Portal" className="sanctuary__logo" />
           </Link>
           <button
             type="button"

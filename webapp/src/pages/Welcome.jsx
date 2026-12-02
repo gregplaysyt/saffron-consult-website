@@ -39,8 +39,8 @@ export default function Welcome() {
           </a>
 
           <div className="welcome__head">
-            <img src={logoWhite} alt="The Saffron Sanctuary" className="welcome__logo" />
-            <p className="eyebrow">The Saffron Sanctuary</p>
+            <img src={logoWhite} alt="Saffron Consult Portal" className="welcome__logo" />
+            <p className="eyebrow">Saffron Consult Portal</p>
             <h1>Your retreats, plans and messages, all in one calm place.</h1>
             <p className="hero__body">
               Sign in to book wellness retreats, keep track of your trips and talk to your
