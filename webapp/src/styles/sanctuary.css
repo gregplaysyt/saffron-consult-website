@@ -197,8 +197,9 @@
   align-items: center;
   justify-content: center;
   gap: 22px;
+  /* Fully opaque from the first paint so the dashboard never shows through;
+     only the fade-out (below) reveals it afterwards. */
   background: #1e2a5a;
-  animation: lt-fade-in 0.35s ease both;
 }
 
 .loading-transition.is-leaving {
@@ -237,11 +238,6 @@
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   letter-spacing: 0.04em;
-}
-
-@keyframes lt-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes lt-fade-out {
