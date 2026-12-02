@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../auth.jsx'
 import Icon from '../components/Icon.jsx'
 import logoWhite from '../assets/logo-white.png'
 
@@ -24,6 +25,8 @@ const FEATURES = [
 ]
 
 export default function Welcome() {
+  const { user, signOut } = useAuth()
+  const signedIn = Boolean(user)
   return (
     <>
       <section className="hero welcome">
@@ -43,21 +46,38 @@ export default function Welcome() {
             <p className="eyebrow">Saffron Consult Portal</p>
             <h1>Your retreats, plans and messages, all in one calm place.</h1>
             <p className="hero__body">
-              Sign in to book wellness retreats, keep track of your trips and talk to your
-              consultant whenever you need.
+              {signedIn
+                ? `Welcome back${user?.name ? `, ${user.name}` : ''}. Head to your portal to manage your trips and messages.`
+                : 'Sign in to book wellness retreats, keep track of your trips and talk to your consultant whenever you need.'}
             </p>
           </div>
 
           <div className="hero__actions">
-            <Link to="/login" className="btn btn--primary">
-              Sign in <Icon name="arrowRight" size={18} />
-            </Link>
-            <Link to="/register" className="btn btn--ghost">
-              Create account
-            </Link>
-            <Link to="/retreats" className="btn btn--ghost">
-              Browse retreats
-            </Link>
+            {signedIn ? (
+              <>
+                <Link to="/app" className="btn btn--primary">
+                  Open my portal <Icon name="arrowRight" size={18} />
+                </Link>
+                <Link to="/retreats" className="btn btn--ghost">
+                  Browse retreats
+                </Link>
+                <button type="button" className="btn btn--ghost" onClick={signOut}>
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="btn btn--primary">
+                  Sign in <Icon name="arrowRight" size={18} />
+                </Link>
+                <Link to="/register" className="btn btn--ghost">
+                  Create account
+                </Link>
+                <Link to="/retreats" className="btn btn--ghost">
+                  Browse retreats
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>
