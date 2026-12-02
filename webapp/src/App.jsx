@@ -35,12 +35,11 @@ export default function App() {
 
   return (
     <>
-      <div className="page-enter" key={location.pathname}>
       <Routes>
       {/* Intro + auth screens sit outside the sidebar. */}
-      <Route path="/" element={<Welcome />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/" element={<div className="page-enter" key={location.pathname}><Welcome /></div>} />
+      <Route path="/login" element={<div className="page-enter" key={location.pathname}><Login /></div>} />
+      <Route path="/register" element={<div className="page-enter" key={location.pathname}><Register /></div>} />
 
       {/* Everything else lives inside the Sanctuary sidebar shell. */}
       <Route element={<AppShell />}>
@@ -62,7 +61,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Route>
       </Routes>
-      </div>
       <LoadingTransition show={transitioning} />
     </>
   )

@@ -96,7 +96,9 @@ export default function AppShell() {
       </aside>
 
       <main className="sanctuary__main">
-        <Outlet />
+        <div className="page-enter" key={location.pathname}>
+          <Outlet />
+        </div>
       </main>
 
       {/* Mobile bottom navigation. */}
