@@ -3548,3 +3548,25 @@ ul {
     max-width: 88%;
   }
 }
+
+
+/* Staff tools link on the dashboard */
+.dashboard__staff {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--light);
+}
+.dashboard__staff > div:nth-child(2) { flex: 1; }
+.dashboard__staff strong { display: block; color: var(--navy); }
+.dashboard__staff p { margin: 0; color: var(--muted-2); font-size: 0.9rem; }
+
+.auth__foot-sep { margin: 0 6px; color: var(--muted-2); }
+
+@media (max-width: 640px) {
+  .dashboard__staff { flex-wrap: wrap; }
+}

@@ -16,6 +16,8 @@ const TILES = [
   { icon: 'document', title: 'My trips', text: 'See your bookings and itineraries.', to: '/app/trips' },
   { icon: 'mail', title: 'Messages', text: 'Chat with your consultant.', to: '/app/messages' },
   { icon: 'heart', title: 'Wellness plan', text: 'Your personalised rest plan.', to: '/app/wellness' },
+  { icon: 'settings', title: 'Account settings', text: 'Update your profile and preferences.', to: '/app/settings' },
+  { icon: 'bell', title: 'Notifications', text: 'Booking updates and reminders.', to: '/app/notifications' },
 ]
 
 function nextStepFor(booking) {
@@ -142,6 +144,17 @@ export default function Dashboard() {
               </div>
             </div>
           )}
+
+          <div className="dashboard__staff">
+            <div className="icon-tile icon-tile--navy">
+              <Icon name="shield" size={18} />
+            </div>
+            <div>
+              <strong>Staff tools</strong>
+              <p>Manage bookings, retreats and consultants.</p>
+            </div>
+            <Link to="/admin" className="btn btn--ghost">Admin console</Link>
+          </div>
         </div>
       </div>
     </section>

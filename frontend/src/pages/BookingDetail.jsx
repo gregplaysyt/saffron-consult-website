@@ -90,6 +90,10 @@ export default function BookingDetail() {
             </div>
           </div>
 
+          <Link to={`/app/trips/${booking.reference}/portal`} className="btn btn--navy" style={{ marginBottom: 20 }}>
+            Open trip portal <Icon name="arrowRight" size={18} />
+          </Link>
+
           <div className="consult-card">
             <div className="consult-card__head">
               <div className="icon-tile icon-tile--navy">

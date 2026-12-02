@@ -84,6 +84,8 @@ export default function Login() {
           <p className="auth__foot">
             New to the Sanctuary?{' '}
             <Link to="/register" className="auth__link">Create an account</Link>
+            <span className="auth__foot-sep">·</span>
+            <Link to="/forgot-password" className="auth__link">Forgot password?</Link>
           </p>
         </div>
       </div>

@@ -8,6 +8,9 @@ import { AuthProvider } from './auth.jsx'
 import { CartProvider } from './cart.jsx'
 import App from './App.jsx'
 import './styles/global.css'
+import './styles/admin.css'
+import './styles/portal.css'
+import './styles/account.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
