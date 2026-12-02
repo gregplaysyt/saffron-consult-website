@@ -1,6 +1,9 @@
 from rest_framework import serializers
 
-from .models import Destination, Enquiry, ForumThread, NewsArticle, TeamMember
+from .models import (
+    Destination, Enquiry, Flight, ForumThread, NewsArticle, Retreat,
+    TeamMember,
+)
 
 
 class DestinationSerializer(serializers.ModelSerializer):
@@ -78,3 +81,23 @@ class RegisterSerializer(serializers.Serializer):
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
+
+class RetreatSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Retreat
+        fields = [
+            'id', 'slug', 'name', 'location', 'region', 'duration_nights',
+            'price_per_person', 'short_description', 'focus_areas',
+            'thumbnail_path', 'full_description', 'included_services',
+            'meal_plan', 'accommodation_type', 'offered_dates',
+        ]
+
+
+class FlightSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Flight
+        fields = [
+            'id', 'carrier', 'flight_number', 'departure_airport',
+            'arrival_airport', 'departure_time', 'arrival_time',
+            'price_per_person',
+        ]

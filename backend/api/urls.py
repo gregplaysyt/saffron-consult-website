@@ -12,5 +12,8 @@ urlpatterns = [
     path('auth/register/', views.RegisterView.as_view()),
     path('auth/login/', views.LoginView.as_view()),
     path('auth/me/', views.MeView.as_view()),
+    path('retreats/', views.RetreatListView.as_view()),
+    path('retreats/<slug:slug>/', views.RetreatDetailView.as_view()),
+    path('flights/', views.FlightListView.as_view()),
     path('health/', views.HealthView.as_view()),
 ]

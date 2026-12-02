@@ -1,14 +1,19 @@
 from rest_framework import status
-from rest_framework.generics import ListAPIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Destination, ForumThread, NewsArticle, TeamMember
+from .models import (
+    Destination, Enquiry, Flight, ForumThread, NewsArticle, Retreat,
+    TeamMember,
+)
 from .serializers import (
     DestinationSerializer,
     EnquirySerializer,
+    FlightSerializer,
     ForumThreadSerializer,
     NewsArticleSerializer,
+    RetreatSerializer,
     TeamMemberSerializer,
 )
 
@@ -69,7 +74,10 @@ from django.contrib.auth import authenticate, get_user_model
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import IsAuthenticated
 
-from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
+from .serializers import (
+    FlightSerializer, LoginSerializer, RegisterSerializer,
+    RetreatSerializer, UserSerializer,
+)
 
 User = get_user_model()
 
@@ -109,3 +117,20 @@ class MeView(APIView):
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+# --- Retreats & flights ---
+
+class RetreatListView(ListAPIView):
+    queryset = Retreat.objects.all()
+    serializer_class = RetreatSerializer
+
+
+class RetreatDetailView(RetrieveAPIView):
+    queryset = Retreat.objects.all()
+    serializer_class = RetreatSerializer
+    lookup_field = 'slug'
+
+
+class FlightListView(ListAPIView):
+    queryset = Flight.objects.all()
+    serializer_class = FlightSerializer

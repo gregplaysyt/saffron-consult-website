@@ -1,6 +1,8 @@
 // Fetch helpers for the Saffron API, with local fallback data so the
 // pages still render when the backend is offline.
 
+import RETREATS from './fallbackRetreats.js'
+
 const API_BASE = import.meta.env.VITE_API_BASE || '/api'
 
 // Fallback data mirrors the seed values in SPEC.md and backend/api/fixtures.
@@ -255,6 +257,25 @@ const FALLBACK_TEAM = [
   },
 ]
 
+const FALLBACK_FLIGHTS = [
+  { id: 1, carrier: 'Air Peace', flight_number: 'P4 7100', departure_airport: 'LOS', arrival_airport: 'CBQ', departure_time: '07:30', arrival_time: '08:45', price_per_person: 58000 },
+  { id: 2, carrier: 'Air Peace', flight_number: 'P4 7101', departure_airport: 'CBQ', arrival_airport: 'LOS', departure_time: '09:30', arrival_time: '10:45', price_per_person: 58000 },
+  { id: 3, carrier: 'Ibom Air', flight_number: 'QI 520', departure_airport: 'LOS', arrival_airport: 'CBQ', departure_time: '14:10', arrival_time: '15:25', price_per_person: 64000 },
+  { id: 4, carrier: 'Ibom Air', flight_number: 'QI 521', departure_airport: 'CBQ', arrival_airport: 'LOS', departure_time: '16:10', arrival_time: '17:25', price_per_person: 64000 },
+  { id: 5, carrier: 'Air Peace', flight_number: 'P4 7020', departure_airport: 'LOS', arrival_airport: 'ABV', departure_time: '06:50', arrival_time: '08:05', price_per_person: 52000 },
+  { id: 6, carrier: 'Air Peace', flight_number: 'P4 7021', departure_airport: 'ABV', arrival_airport: 'LOS', departure_time: '09:00', arrival_time: '10:15', price_per_person: 52000 },
+  { id: 7, carrier: 'Dana Air', flight_number: '9J 352', departure_airport: 'LOS', arrival_airport: 'ABV', departure_time: '16:20', arrival_time: '17:35', price_per_person: 47000 },
+  { id: 8, carrier: 'Dana Air', flight_number: '9J 353', departure_airport: 'ABV', arrival_airport: 'LOS', departure_time: '18:30', arrival_time: '19:45', price_per_person: 47000 },
+  { id: 9, carrier: 'Overland Airways', flight_number: 'OF 1190', departure_airport: 'LOS', arrival_airport: 'IBA', departure_time: '08:00', arrival_time: '08:40', price_per_person: 41000 },
+  { id: 10, carrier: 'Overland Airways', flight_number: 'OF 1191', departure_airport: 'IBA', arrival_airport: 'LOS', departure_time: '09:20', arrival_time: '10:00', price_per_person: 41000 },
+  { id: 11, carrier: 'Overland Airways', flight_number: 'OF 1194', departure_airport: 'ABV', arrival_airport: 'IBA', departure_time: '13:40', arrival_time: '15:00', price_per_person: 45000 },
+  { id: 12, carrier: 'Overland Airways', flight_number: 'OF 1195', departure_airport: 'IBA', arrival_airport: 'ABV', departure_time: '15:40', arrival_time: '17:00', price_per_person: 45000 },
+  { id: 13, carrier: 'Max Air', flight_number: 'VM 1620', departure_airport: 'ABV', arrival_airport: 'JOS', departure_time: '10:30', arrival_time: '11:10', price_per_person: 36000 },
+  { id: 14, carrier: 'Max Air', flight_number: 'VM 1621', departure_airport: 'JOS', arrival_airport: 'ABV', departure_time: '11:50', arrival_time: '12:30', price_per_person: 36000 },
+  { id: 15, carrier: 'Air Peace', flight_number: 'P4 7240', departure_airport: 'LOS', arrival_airport: 'AKR', departure_time: '07:10', arrival_time: '08:00', price_per_person: 49000 },
+  { id: 16, carrier: 'Air Peace', flight_number: 'P4 7241', departure_airport: 'AKR', arrival_airport: 'LOS', departure_time: '08:40', arrival_time: '09:30', price_per_person: 49000 },
+]
+
 async function fetchJson(path, fallback) {
   try {
     const res = await fetch(`${API_BASE}${path}`)
@@ -286,6 +307,24 @@ export function getForumStats() {
 
 export function getTeam() {
   return fetchJson('/team/', FALLBACK_TEAM)
+}
+
+export function getRetreats() {
+  return fetchJson('/retreats/', RETREATS)
+}
+
+export function getRetreatBySlug(slug) {
+  return fetchJson(`/retreats/${slug}/`, null).then((data) => {
+    if (data) return data
+    // Backend offline: resolve from the local catalog.
+    const match = RETREATS.find((r) => r.slug === slug)
+    if (!match) throw new Error('That retreat was not found.')
+    return match
+  })
+}
+
+export function getFlights() {
+  return fetchJson('/flights/', FALLBACK_FLIGHTS)
 }
 
 // The inbox that receives enquiry emails. FormSubmit (see below) forwards

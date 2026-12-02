@@ -72,3 +72,38 @@ class Enquiry(models.Model):
 
     def __str__(self):
         return f'Enquiry from {self.name}'
+
+class Retreat(models.Model):
+    """A bookable wellness retreat. Nested lists (focus areas, services,
+    offered dates) are kept as JSON so they match the existing catalog data."""
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=200)
+    location = models.CharField(max_length=200)
+    region = models.CharField(max_length=100)
+    duration_nights = models.IntegerField()
+    price_per_person = models.IntegerField()
+    short_description = models.TextField()
+    focus_areas = models.JSONField(default=list, blank=True)
+    thumbnail_path = models.URLField(blank=True)
+    full_description = models.TextField(blank=True)
+    included_services = models.JSONField(default=list, blank=True)
+    meal_plan = models.CharField(max_length=255, blank=True)
+    accommodation_type = models.CharField(max_length=255, blank=True)
+    offered_dates = models.JSONField(default=list, blank=True)
+
+    def __str__(self):
+        return self.name
+
+
+class Flight(models.Model):
+    """An optional add-on flight for a retreat booking."""
+    carrier = models.CharField(max_length=100)
+    flight_number = models.CharField(max_length=50)
+    departure_airport = models.CharField(max_length=10)
+    arrival_airport = models.CharField(max_length=10)
+    departure_time = models.CharField(max_length=10)
+    arrival_time = models.CharField(max_length=10)
+    price_per_person = models.IntegerField()
+
+    def __str__(self):
+        return f'{self.carrier} {self.flight_number}'
