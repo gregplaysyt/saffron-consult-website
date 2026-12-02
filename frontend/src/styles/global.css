@@ -428,7 +428,7 @@ ul {
   overflow: hidden;
   background: var(--navy);
   color: var(--lavender);
-  padding: 96px 0 280px;
+  padding: 96px 0 120px;
 }
 
 .hero__glow {
@@ -518,362 +518,50 @@ ul {
   max-width: 640px;
 }
 
-/* Hero finder (interactive search widget) ------------------------------- */
+/* Enquiry bar (Home hero) ---------------------------------------------- */
 
-.finder {
+.enquiry-bar {
   margin-top: 56px;
-  background: var(--white);
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(10, 16, 40, 0.35);
-  padding: 14px;
-  position: relative;
-}
-
-.finder__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-
-.finder__tab {
-  border: none;
-  background: transparent;
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted-2);
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.finder__tab:hover {
-  color: var(--ink);
-  background: var(--navy-tile);
-}
-
-.finder__tab--active {
-  background: var(--navy);
-  color: var(--white);
-}
-
-.finder__tab--active:hover {
-  background: var(--navy);
-  color: var(--white);
-}
-
-.finder__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) auto;
-  gap: 12px;
-  align-items: stretch;
-}
-
-.finder__field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  cursor: pointer;
-  position: relative;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.finder__field:hover,
-.finder__field--open {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(246, 139, 60, 0.14);
-}
-
-.finder__field-icon {
-  color: var(--navy);
-  flex-shrink: 0;
-  display: flex;
-}
-
-.finder__field-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.finder__field-label {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted-2);
-  letter-spacing: 0.02em;
-}
-
-.finder__field-value {
-  font-size: 15px;
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.finder__field-value--placeholder {
-  color: var(--muted-2);
-  font-weight: 400;
-}
-
-.finder__chevron {
-  color: var(--muted-2);
-  flex-shrink: 0;
-}
-
-.finder__submit {
-  border-radius: 12px;
-  padding: 0 26px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.finder__date-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.finder__date-row input {
-  border: none;
-  outline: none;
-  font-family: var(--font-body);
-  font-size: 15px;
-  color: var(--ink);
-  padding: 0;
-  background: transparent;
-  width: 100%;
-  min-width: 0;
-}
-
-.finder__date-sep {
-  color: var(--muted-2);
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.finder__menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 14px;
-  max-width: 420px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 18px 44px rgba(10, 16, 40, 0.22);
-  overflow: hidden;
-  z-index: 40;
-  animation: popIn 0.16s ease both;
-}
-
-.finder__search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted-2);
-}
-
-.finder__search input {
-  border: none;
-  outline: none;
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: 15px;
-  color: var(--ink);
-}
-
-.finder__options {
-  max-height: 176px;
-  overflow-y: auto;
-}
-
-.finder__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  border: none;
-  background: transparent;
-  padding: 11px 14px;
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 15px;
-  color: var(--ink);
-  transition: background 0.15s ease;
-}
-
-.finder__option:hover {
-  background: var(--navy-tile);
-}
-
-.finder__option-name {
-  font-weight: 500;
-}
-
-.finder__option-country {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.finder__empty {
-  padding: 16px 14px;
-  color: var(--muted-2);
-  font-size: 14px;
-}
-
-.finder__stepper {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 14px;
-  width: 300px;
-  max-width: calc(100% - 28px);
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 18px 44px rgba(10, 16, 40, 0.22);
-  padding: 8px 14px;
-  z-index: 40;
-  animation: popIn 0.16s ease both;
-}
-
-.finder__counter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-end;
   gap: 16px;
-  padding: 10px 0;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 20px;
 }
 
-.finder__counter + .finder__counter {
-  border-top: 1px solid var(--border);
-}
-
-.finder__counter-info {
+.enquiry-bar__field {
+  flex: 1 1 200px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
 }
 
-.finder__counter-label {
+.enquiry-bar__field label {
   font-family: var(--font-heading);
+  font-size: 12px;
   font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
-}
-
-.finder__counter-sub {
-  font-size: 13px;
   color: var(--muted-2);
 }
 
-.finder__counter-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.finder__count-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+.enquiry-bar__field input {
+  width: 100%;
   border: 1px solid var(--border);
-  background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--navy);
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.finder__count-btn:hover:not(:disabled) {
-  border-color: var(--orange);
-  color: var(--orange);
-  background: var(--orange-tint);
-}
-
-.finder__count-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.finder__count {
-  min-width: 20px;
-  text-align: center;
+  border-radius: var(--radius-input);
+  padding: 12px 14px;
+  font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 600;
   color: var(--ink);
 }
 
-.finder__done {
-  width: 100%;
-  margin-top: 4px;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  background: var(--navy);
-  color: var(--white);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.15s ease;
+.enquiry-bar__field input::placeholder {
+  color: var(--muted-2);
 }
 
-.finder__done:hover {
-  background: var(--navy-2);
+.enquiry-bar .btn {
+  flex-shrink: 0;
 }
-
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .finder__fields {
-    grid-template-columns: 1fr;
-  }
-
-  .finder__submit {
-    justify-content: center;
-  }
-
-  .finder__menu {
-    left: 0;
-    right: 0;
-    max-width: none;
-  }
-
-  .finder__stepper {
-    left: 0;
-    right: 0;
-    width: auto;
-  }
-}
-
 
 /* Section heading ------------------------------------------------------ */
 
@@ -1666,7 +1354,7 @@ ul {
   }
 
   .hero {
-    padding: 64px 0 250px;
+    padding: 64px 0 88px;
   }
 
   .page-header {
