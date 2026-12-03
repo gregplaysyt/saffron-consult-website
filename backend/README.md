@@ -45,3 +45,24 @@ The API is served at http://localhost:8000.
 Run `python manage.py createsuperuser` to create an admin login, then visit
 http://localhost:8000/admin/ to manage destinations, news, forum threads, team
 members, and enquiries.
+
+
+## Deploying on Railway
+
+Railway runs this backend from its own servers so it stays on 24/7 (unlike
+GitHub Pages, which is static files only). Setup is one-time:
+
+1. In Railway, create a **New Project** and add a service from this GitHub repo.
+2. Set the service's **Root Directory** to `backend`.
+3. Add a **PostgreSQL** database (Railway injects `DATABASE_URL` automatically).
+4. In **Variables**, add a `SECRET_KEY` (any long random string) and, if you
+   want, `DJANGO_DEBUG=False`.
+5. Deploy. The `railway.json` in this folder handles the build (collecting
+   static files), migrations, and the start command (gunicorn).
+
+The API will then be at `https://<your-app>.up.railway.app/api/`, and the admin
+at `https://<your-app>.up.railway.app/admin/`.
+
+Note: the first deploy creates the database tables but does not load sample
+content. To seed the demo data once, add a one-off deploy command
+`python manage.py loaddata seed`, or use the admin to add content manually.
