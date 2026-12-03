@@ -1,5 +1,6 @@
 import secrets
 
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.generics import ListAPIView, RetrieveAPIView
@@ -202,7 +203,11 @@ class MyBookingsView(APIView):
 
     def get(self, request):
         email = (request.user.email or '').strip().lower()
-        bookings = Booking.objects.filter(contact_email__iexact=email).order_by('-created_at')
+        # Match by the signed-in account first, then by contact email, so a trip
+        # is never "lost" if the checkout email differed slightly from the account.
+        bookings = Booking.objects.filter(
+            Q(user=request.user) | Q(contact_email__iexact=email)
+        ).order_by('-created_at')
         return Response(BookingSerializer(bookings, many=True).data)
 
 

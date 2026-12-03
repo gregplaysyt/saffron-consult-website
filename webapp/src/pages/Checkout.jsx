@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { createBooking, payBooking } from '../api.js'
+import { useAuth } from '../auth.jsx'
 import { useCart } from '../cart.jsx'
 import Icon from '../components/Icon.jsx'
 import { formatNgn } from './Retreats.jsx'
@@ -14,8 +15,11 @@ function formatDate(iso) {
 export default function Checkout() {
   const navigate = useNavigate()
   const { cart, clear } = useCart()
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const { user } = useAuth()
+  // Prefill from the signed-in account so the booking is always matched back to
+  // the right traveller in "My trips" (the backend matches by email or account).
+  const [name, setName] = useState(user?.name || '')
+  const [email, setEmail] = useState(user?.email || '')
   const [status, setStatus] = useState('idle') // idle | working | error
   const [error, setError] = useState('')
 

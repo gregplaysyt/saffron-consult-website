@@ -533,32 +533,51 @@ function bookingTotal(p) {
   return p.party_size * p.price_per_person + p.party_size * flightsPerPerson
 }
 
+// Bookings and chat live in the browser for demo mode and guest checkout, and
+// on the server only for a real signed-in account. Every read and write must
+// use the same decision, otherwise a trip booked in one place never shows in
+// the other (the bug where a new trip seemed to disappear).
+function useLocalStore() {
+  const token = getStoredToken()
+  return !token || token === DEMO_TOKEN
+}
+
+function makeLocalBooking(payload) {
+  return {
+    reference: makeLocalReference(),
+    retreat_slug: payload.retreat_slug,
+    retreat_name: payload.retreat_name,
+    check_in: payload.check_in,
+    party_size: payload.party_size,
+    price_per_person: payload.price_per_person,
+    flights: payload.flights || [],
+    total: bookingTotal(payload),
+    contact_name: payload.contact_name,
+    contact_email: payload.contact_email,
+    status: 'pending',
+    consultation_status: 'not_submitted',
+    consultation_forms: [],
+  }
+}
+
 export async function createBooking(payload) {
+  if (useLocalStore()) {
+    const booking = makeLocalBooking(payload)
+    writeLocalBooking(booking)
+    return booking
+  }
+
+  const token = getStoredToken()
   let res
   try {
     res = await fetch(`${API_BASE}/bookings/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Token ${token}` },
       body: JSON.stringify(payload),
     })
   } catch {
-    // Backend unreachable (GitHub Pages): make a local, non-persisted booking
-    // so the whole flow can still be clicked through as a demo.
-    const booking = {
-      reference: makeLocalReference(),
-      retreat_slug: payload.retreat_slug,
-      retreat_name: payload.retreat_name,
-      check_in: payload.check_in,
-      party_size: payload.party_size,
-      price_per_person: payload.price_per_person,
-      flights: payload.flights || [],
-      total: bookingTotal(payload),
-      contact_name: payload.contact_name,
-      contact_email: payload.contact_email,
-      status: 'pending',
-      consultation_status: 'not_submitted',
-      consultation_forms: [],
-    }
+    // Server unreachable: keep the flow working with a local booking.
+    const booking = makeLocalBooking(payload)
     writeLocalBooking(booking)
     return booking
   }
@@ -568,9 +587,21 @@ export async function createBooking(payload) {
 }
 
 export async function payBooking(reference) {
+  if (useLocalStore()) {
+    const booking = readLocalBookings()[reference]
+    if (!booking) throw new Error('Booking not found.')
+    booking.status = 'confirmed'
+    writeLocalBooking(booking)
+    return booking
+  }
+
+  const token = getStoredToken()
   let res
   try {
-    res = await fetch(`${API_BASE}/bookings/${reference}/pay/`, { method: 'POST' })
+    res = await fetch(`${API_BASE}/bookings/${reference}/pay/`, {
+      method: 'POST',
+      headers: { Authorization: `Token ${token}` },
+    })
   } catch {
     const booking = readLocalBookings()[reference]
     if (!booking) throw new Error('Booking not found.')
@@ -584,18 +615,24 @@ export async function payBooking(reference) {
 }
 
 export async function getBooking(reference) {
+  if (useLocalStore()) {
+    const booking = readLocalBookings()[reference]
+    if (booking) return booking
+    throw new Error('Booking not found.')
+  }
+
+  const token = getStoredToken()
   let res
   try {
-    res = await fetch(`${API_BASE}/bookings/${reference}/`)
+    res = await fetch(`${API_BASE}/bookings/${reference}/`, {
+      headers: { Authorization: `Token ${token}` },
+    })
   } catch {
-    // Backend unreachable (GitHub Pages): use the locally saved booking.
     const booking = readLocalBookings()[reference]
     if (booking) return booking
     throw new Error('Booking not found.')
   }
   if (!res.ok) {
-    // A 404 also means the backend can't serve this booking (e.g. the demo
-    // booking only lives in the browser), so fall back to local storage.
     const booking = readLocalBookings()[reference]
     if (booking) return booking
     throw new Error('Booking not found.')
@@ -625,11 +662,21 @@ export async function getMyBookings() {
 }
 
 export async function submitConsultation(reference, forms) {
+  if (useLocalStore()) {
+    const booking = readLocalBookings()[reference]
+    if (!booking) throw new Error('Booking not found.')
+    booking.consultation_status = 'submitted'
+    booking.consultation_forms = forms
+    writeLocalBooking(booking)
+    return booking
+  }
+
+  const token = getStoredToken()
   let res
   try {
     res = await fetch(`${API_BASE}/bookings/${reference}/consultation/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Token ${token}` },
       body: JSON.stringify({ forms }),
     })
   } catch {
@@ -676,27 +723,25 @@ const CONSULTANT_REPLIES = [
 ]
 
 export async function getMessages(reference) {
+  if (useLocalStore()) return readLocalMessages()[reference] || []
+
+  const token = getStoredToken()
   let res
   try {
-    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`)
+    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`, {
+      headers: { Authorization: `Token ${token}` },
+    })
   } catch {
-    return (readLocalMessages()[reference]) || []
+    return readLocalMessages()[reference] || []
   }
-  if (!res.ok) return (readLocalMessages()[reference]) || []
+  if (!res.ok) return readLocalMessages()[reference] || []
   return await res.json()
 }
 
 export async function sendMessage(reference, text) {
-  let res
-  try {
-    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
-    })
-  } catch {
-    // Backend unreachable (GitHub Pages): save locally and simulate a
-    // consultant reply so the demo chat feels like a real conversation.
+  const saveLocal = () => {
+    // No server in demo mode: save the customer message and simulate a
+    // consultant reply so the chat feels like a real conversation.
     const message = {
       id: `local-${Date.now()}`,
       sender_role: 'customer',
@@ -711,6 +756,20 @@ export async function sendMessage(reference, text) {
       created_at: new Date(Date.now() + 1000).toISOString(),
     })
     return message
+  }
+
+  if (useLocalStore()) return saveLocal()
+
+  const token = getStoredToken()
+  let res
+  try {
+    res = await fetch(`${API_BASE}/bookings/${reference}/messages/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Token ${token}` },
+      body: JSON.stringify({ text }),
+    })
+  } catch {
+    return saveLocal()
   }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(firstError(data, 'Could not send the message.'))
