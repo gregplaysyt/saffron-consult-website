@@ -3,7 +3,13 @@
 
 import RETREATS from './fallbackRetreats.js'
 
-const API_BASE = import.meta.env.VITE_API_BASE || '/api'
+// The live backend runs on Railway. Production builds call it directly;
+// local development still uses /api (proxied to http://localhost:8000).
+const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  (import.meta.env.PROD
+    ? 'https://saffron-consult-website-production.up.railway.app/api'
+    : '/api')
 
 // Fallback data mirrors the seed values in SPEC.md and backend/api/fixtures.
 const FALLBACK_DESTINATIONS = [
