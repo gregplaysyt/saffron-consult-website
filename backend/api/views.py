@@ -107,7 +107,11 @@ class LoginView(APIView):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         email = serializer.validated_data['email'].strip().lower()
         password = serializer.validated_data['password']
-        user = authenticate(request, username=email, password=password)
+        # Log in by email address, not by username, so accounts whose
+        # username differs from their email (e.g. the admin) still work.
+        user = User.objects.filter(email__iexact=email).first()
+        if user is not None:
+            user = authenticate(request, username=user.username, password=password)
         if user is None:
             return Response(
                 {'detail': 'Incorrect email or password.'},
