@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   DEMO_TOKEN, getMe, getStoredDemoUser, getStoredToken, loginRequest,
   registerRequest, seedDemoConversation, setStoredDemoUser, setStoredToken,
@@ -9,6 +10,7 @@ import {
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate()
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [transitioning, setTransitioning] = useState(false)
@@ -81,7 +83,10 @@ export function AuthProvider({ children }) {
     setStoredToken(null)
     setStoredDemoUser(null)
     setUser(null)
-  }, [])
+    // Always leave the signed-in area so it is obvious the sign out worked,
+    // even from a page that is not login-protected (retreats, cart, flights).
+    navigate('/login', { replace: true })
+  }, [navigate])
 
   return (
     <AuthContext.Provider value={{ user, loading, transitioning, signIn, signUp, demoSignIn, signOut, updateProfile }}>
