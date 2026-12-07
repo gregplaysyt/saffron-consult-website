@@ -62,7 +62,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2025 Saffron</span>
+          <span>© 2026 Saffron</span>
         </div>
       </div>
     </footer>

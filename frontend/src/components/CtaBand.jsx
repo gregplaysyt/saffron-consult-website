@@ -7,7 +7,7 @@ export default function CtaBand({
   eyebrow = 'Start here',
   heading = 'Tell us how you want to feel when you get home.',
   body = 'A 30-minute consultation is free, and you leave with a shortlist of retreats whether or not you book.',
-  primaryLabel = 'Plan a retreat',
+  primaryLabel = 'Plan my escape',
   primaryTo = '/contact',
   secondaryLabel = 'Or call 0703 839 2522',
   secondaryHref = 'tel:07038392522',
