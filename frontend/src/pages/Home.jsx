@@ -76,8 +76,10 @@ export default function Home() {
               Travel that helps you slow down, not speed up.
             </h1>
             <p className="hero__body hero__rise" style={{ '--d': '180ms' }}>
-              We plan wellness retreats and restorative escapes - spa stays, yoga weeks, thermal
-              baths and quiet places - so you come home rested instead of tired.
+              We curate restorative escapes and wellness experiences, from peaceful retreats and
+              spa getaways to tranquil stays. Every experience is thoughtfully designed to help
+              you slow down, reconnect with yourself and return home feeling refreshed, renewed
+              and restored.
             </p>
             <div className="hero__actions hero__rise" style={{ '--d': '270ms' }}>
               <a href="sanctuary/" className="btn btn--primary">
