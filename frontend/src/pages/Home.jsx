@@ -7,21 +7,36 @@ import CtaBand from '../components/CtaBand.jsx'
 import Faq from '../components/Faq.jsx'
 import Icon from '../components/Icon.jsx'
 
-const RETREATS = [
+const EXPERIENCES = [
   {
-    icon: 'leaf',
-    title: 'Yoga and meditation retreats',
-    body: 'Teacher-led weeks and quiet hideaways chosen for calm, not crowds.',
+    icon: 'sun',
+    title: 'Mind & Body Experiences',
+    body: 'Yoga, meditation and mindful movement that settle the mind and re-energise the body.',
   },
   {
     icon: 'drop',
-    title: 'Spa and thermal getaways',
+    title: 'Spa & Thermal Escapes',
     body: 'Hot springs, hammams and resort spas, with the treatment time already built in.',
   },
   {
+    icon: 'leaf',
+    title: 'Nature & Adventure Getaways',
+    body: 'Green landscapes and gentle outdoor journeys that reconnect you with nature.',
+  },
+  {
+    icon: 'globe',
+    title: 'Cultural & Wellness Journeys',
+    body: 'Local traditions, food and rituals woven into a restorative, meaningful trip.',
+  },
+  {
     icon: 'moon',
-    title: 'Rest and digital detox',
+    title: 'Rest & Digital Detox',
     body: 'Slow itineraries with long mornings, quiet stays and no packed schedules.',
+  },
+  {
+    icon: 'users',
+    title: 'Solo & Group Escapes',
+    body: 'Curated trips whether you travel alone, with a partner, or in a group.',
   },
 ]
 
@@ -154,16 +169,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Retreat styles */}
+      {/* Wellness experiences */}
       <section className="section section--white" id="retreats">
         <div className="container">
           <SectionHeading
-            eyebrow="What we plan"
-            title="Retreats that put rest back in the plan."
+            eyebrow="What we offer"
+            title="Wellness Experiences"
             intro="One designer stays with your retreat from the first call to the flight home, so you never repeat yourself."
           />
           <div className="grid grid-3">
-            {RETREATS.map((service) => (
+            {EXPERIENCES.map((service) => (
               <article className="service-card card reveal" key={service.title}>
                 <span className="icon-tile">
                   <Icon name={service.icon} size={22} />
