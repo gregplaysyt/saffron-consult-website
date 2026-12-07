@@ -3,12 +3,14 @@ import logoWhite from '../assets/logo-white.png'
 
 const COLUMNS = [
   {
-    title: 'Retreats',
+    title: 'Wellness Experiences',
     links: [
-      { label: 'Yoga and meditation', href: '/#retreats' },
-      { label: 'Spa and thermal', href: '/#retreats' },
-      { label: 'Rest and digital detox', href: '/#retreats' },
-      { label: 'Solo rest', href: '/#retreats' },
+      { label: 'Mind & Body Experiences', href: '/#retreats' },
+      { label: 'Spa & Thermal Escapes', href: '/#retreats' },
+      { label: 'Nature & Adventure Getaways', href: '/#retreats' },
+      { label: 'Cultural & Wellness Journeys', href: '/#retreats' },
+      { label: 'Rest & Digital Detox', href: '/#retreats' },
+      { label: 'Solo & Group Escapes', href: '/#retreats' },
     ],
   },
   {
