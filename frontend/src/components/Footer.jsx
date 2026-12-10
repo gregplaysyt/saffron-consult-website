@@ -40,7 +40,7 @@ export default function Footer() {
             <div className="footer__logo">
               <img className="footer__logo-img" src={logoWhite} alt="Saffron" />
             </div>
-            <p>Wellness travel and restorative experiences, planned with care since 2011.</p>
+            <p>Wellness travel and restorative experiences, planned with care since 2026.</p>
           </div>
 
           {COLUMNS.map((col) => (
