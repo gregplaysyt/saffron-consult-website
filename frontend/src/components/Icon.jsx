@@ -85,6 +85,7 @@ const ICONS = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
   plus: (
     <>
       <path d="M12 5v14" />

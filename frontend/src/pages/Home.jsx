@@ -6,6 +6,7 @@ import DestinationCard from '../components/DestinationCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import Faq from '../components/Faq.jsx'
 import Icon from '../components/Icon.jsx'
+import HeroDropdown from '../components/HeroDropdown.jsx'
 
 const EXPERIENCES = [
   {
@@ -108,60 +109,58 @@ export default function Home() {
           </div>
 
           <form className="enquiry-bar hero__rise" style={{ '--d': '360ms' }} onSubmit={startPlanning}>
-            <div className="enquiry-bar__field">
-              <label htmlFor="enq-destination">Destination</label>
-              <select
-                id="enq-destination"
-                name="destination"
-                value={enquiry.destination}
-                onChange={handleEnquiryChange}
-              >
-                <option value="">Where would you like to rest?</option>
-                {destinations.map((d) => (
-                  <option key={d.id} value={d.name}>
-                    {d.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <HeroDropdown
+              id="enq-destination"
+              label="Destination"
+              icon="location"
+              placeholder="Where would you like to rest?"
+              value={enquiry.destination}
+              options={destinations.map((d) => ({ value: d.name, label: d.name }))}
+              onChange={(value) => setEnquiry((prev) => ({ ...prev, destination: value }))}
+            />
             <div className="enquiry-bar__field">
               <label htmlFor="enq-checkin">Start date</label>
-              <input
-                id="enq-checkin"
-                name="checkIn"
-                type="date"
-                min={today}
-                value={enquiry.checkIn}
-                onChange={handleEnquiryChange}
-              />
+              <div className="enquiry-bar__date">
+                <Icon name="calendar" size={18} className="enquiry-bar__date-icon" />
+                <input
+                  id="enq-checkin"
+                  name="checkIn"
+                  type="date"
+                  min={today}
+                  value={enquiry.checkIn}
+                  onChange={handleEnquiryChange}
+                />
+              </div>
             </div>
             <div className="enquiry-bar__field">
               <label htmlFor="enq-checkout">End date</label>
-              <input
-                id="enq-checkout"
-                name="checkOut"
-                type="date"
-                min={enquiry.checkIn || today}
-                value={enquiry.checkOut}
-                onChange={handleEnquiryChange}
-              />
+              <div className="enquiry-bar__date">
+                <Icon name="calendar" size={18} className="enquiry-bar__date-icon" />
+                <input
+                  id="enq-checkout"
+                  name="checkOut"
+                  type="date"
+                  min={enquiry.checkIn || today}
+                  value={enquiry.checkOut}
+                  onChange={handleEnquiryChange}
+                />
+              </div>
             </div>
-            <div className="enquiry-bar__field">
-              <label htmlFor="enq-travellers">Travellers</label>
-              <select
-                id="enq-travellers"
-                name="travellers"
-                value={enquiry.travellers}
-                onChange={handleEnquiryChange}
-              >
-                <option value="">How many?</option>
-                <option value="1 adult">1 adult</option>
-                <option value="2 adults">2 adults</option>
-                <option value="3 adults">3 adults</option>
-                <option value="4 adults">4 adults</option>
-                <option value="5+ adults">5+ adults</option>
-              </select>
-            </div>
+            <HeroDropdown
+              id="enq-travellers"
+              label="Travellers"
+              icon="users"
+              placeholder="How many?"
+              value={enquiry.travellers}
+              options={[
+                { value: '1 adult', label: '1 adult' },
+                { value: '2 adults', label: '2 adults' },
+                { value: '3 adults', label: '3 adults' },
+                { value: '4 adults', label: '4 adults' },
+                { value: '5+ adults', label: '5+ adults' },
+              ]}
+              onChange={(value) => setEnquiry((prev) => ({ ...prev, travellers: value }))}
+            />
             <button type="submit" className="btn btn--primary">
               Start planning
             </button>
