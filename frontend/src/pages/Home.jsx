@@ -125,7 +125,7 @@ export default function Home() {
               </select>
             </div>
             <div className="enquiry-bar__field">
-              <label htmlFor="enq-checkin">Check-in</label>
+              <label htmlFor="enq-checkin">Start date</label>
               <input
                 id="enq-checkin"
                 name="checkIn"
@@ -136,7 +136,7 @@ export default function Home() {
               />
             </div>
             <div className="enquiry-bar__field">
-              <label htmlFor="enq-checkout">Check-out</label>
+              <label htmlFor="enq-checkout">End date</label>
               <input
                 id="enq-checkout"
                 name="checkOut"
