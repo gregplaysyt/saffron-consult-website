@@ -296,7 +296,9 @@ async function fetchJson(path, fallback) {
 }
 
 export function getDestinations() {
-  return fetchJson('/destinations/', FALLBACK_DESTINATIONS)
+  return fetchJson('/destinations/', FALLBACK_DESTINATIONS).then((data) =>
+    Array.isArray(data) && data.length ? data : FALLBACK_DESTINATIONS,
+  )
 }
 
 export function getNews() {
@@ -586,6 +588,32 @@ export async function createBooking(payload) {
   return data
 }
 
+// A custom retreat is a planning request rather than a priced booking, so it is
+// always kept in the browser and appears in "My trips" as a pending trip awaiting
+// a quote from a consultant.
+export async function createCustomRequest(payload) {
+  const booking = {
+    reference: makeLocalReference(),
+    retreat_slug: 'custom-retreat',
+    retreat_name: payload.retreat_name || 'Custom retreat',
+    check_in: payload.check_in || '',
+    party_size: payload.party_size || 1,
+    price_per_person: 0,
+    flights: [],
+    total: 0,
+    contact_name: payload.contact_name || '',
+    contact_email: payload.contact_email || '',
+    status: 'pending',
+    consultation_status: 'not_submitted',
+    consultation_forms: [],
+    custom: true,
+    duration_nights: payload.duration_nights || null,
+    notes: payload.notes || '',
+  }
+  writeLocalBooking(booking)
+  return booking
+}
+
 export async function payBooking(reference) {
   if (useLocalStore()) {
     const booking = readLocalBookings()[reference]
@@ -643,22 +671,28 @@ export async function getBooking(reference) {
 // --- My bookings & consultation forms ---
 
 export async function getMyBookings() {
+  // Always include what is saved in this browser so locally-created trips
+  // (demo bookings, guest checkouts and custom retreat requests) never vanish.
+  const local = Object.values(readLocalBookings())
   const token = getStoredToken()
-  // Demo mode has no server, so return the locally saved bookings directly.
-  if (token === DEMO_TOKEN) return Object.values(readLocalBookings())
 
-  if (!token) return Object.values(readLocalBookings())
+  if (token === DEMO_TOKEN || !token) return local
 
-  let res
+  let remote = []
   try {
-    res = await fetch(`${API_BASE}/bookings/mine/`, {
+    const res = await fetch(`${API_BASE}/bookings/mine/`, {
       headers: { Authorization: `Token ${token}` },
     })
+    if (res.ok) remote = await res.json()
   } catch {
-    return Object.values(readLocalBookings())
+    // Server unreachable: local bookings still work on their own.
   }
-  if (!res.ok) return Object.values(readLocalBookings())
-  return await res.json()
+
+  const merged = [...local]
+  for (const booking of remote) {
+    if (!merged.some((b) => b.reference === booking.reference)) merged.push(booking)
+  }
+  return merged
 }
 
 export async function submitConsultation(reference, forms) {

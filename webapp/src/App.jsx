@@ -23,6 +23,8 @@ import Conversation from './pages/Conversation.jsx'
 import WellnessPlan from './pages/WellnessPlan.jsx'
 import TripPortal from './pages/TripPortal.jsx'
 import Settings from './pages/Settings.jsx'
+import Destinations from './pages/Destinations.jsx'
+import CustomRetreat from './pages/CustomRetreat.jsx'
 
 export default function App() {
   const { transitioning } = useAuth()
@@ -45,6 +47,7 @@ export default function App() {
       {/* Everything else lives inside the Sanctuary sidebar shell. */}
       <Route element={<AppShell />}>
         <Route path="/retreats" element={<Retreats />} />
+        <Route path="/destinations" element={<Destinations />} />
         <Route path="/retreats/:slug" element={<RetreatDetail />} />
         <Route path="/book/:slug" element={<BookRetreat />} />
         <Route path="/cart" element={<CartPage />} />
@@ -55,6 +58,7 @@ export default function App() {
         {/* Signed-in client area: everything under /app needs an account. */}
         <Route element={<RequireAuth />}>
           <Route path="/app" element={<Dashboard />} />
+          <Route path="/custom" element={<CustomRetreat />} />
           <Route path="/app/trips" element={<MyBookings />} />
           <Route path="/app/trips/:reference/consultation" element={<Consultation />} />
           <Route path="/app/trips/:reference/portal" element={<TripPortal />} />

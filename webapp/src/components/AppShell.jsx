@@ -9,6 +9,7 @@ import logoColor from '../assets/logo-color.png'
 const APP_LINKS = [
   { label: 'Dashboard', short: 'Home', to: '/app', icon: 'grid', end: true },
   { label: 'Discover retreats', short: 'Discover', to: '/retreats', icon: 'compass' },
+  { label: 'Destinations', short: 'Destinations', to: '/destinations', icon: 'globe' },
   { label: 'My trips', short: 'Trips', to: '/app/trips', icon: 'calendar' },
   { label: 'Messages', short: 'Messages', to: '/app/messages', icon: 'mail' },
   { label: 'Wellness', short: 'Wellness', to: '/app/wellness', icon: 'heart' },

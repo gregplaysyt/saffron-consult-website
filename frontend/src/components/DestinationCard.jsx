@@ -42,6 +42,12 @@ export default function DestinationCard({ destination }) {
           <span>{destination.nights}</span>
           <span className="dest-card__price">{destination.price}</span>
         </div>
+        <a
+          className="btn btn--navy btn--sm dest-card__cta"
+          href={`sanctuary/#/custom?dest=${encodeURIComponent(destination.name)}&nights=${encodeURIComponent(destination.nights)}`}
+        >
+          Plan this escape <Icon name="arrowRight" size={16} />
+        </a>
       </div>
     </article>
   )

@@ -710,6 +710,70 @@ ul {
   font-weight: 700;
 }
 
+.dest-card__cta {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Continent-grouped destinations ------------------------------------------ */
+.region-group {
+  margin-bottom: 56px;
+}
+
+.region-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.region-group__head h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.region-group__count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Custom retreat banner ---------------------------------------------------- */
+.custom-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  margin-bottom: 56px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--navy) 0%, #3a2f6b 100%);
+  color: var(--white);
+}
+
+.custom-banner .eyebrow {
+  color: var(--orange);
+}
+
+.custom-banner h2 {
+  margin: 6px 0 8px;
+  font-size: 26px;
+}
+
+.custom-banner__text {
+  margin: 0;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 720px) {
+  .custom-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* News ----------------------------------------------------------------- */
 
 .digest-strip {
