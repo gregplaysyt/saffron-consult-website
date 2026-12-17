@@ -71,10 +71,10 @@ export default function About() {
         <div className="container">
           <SectionHeading
             eyebrow="The team"
-            title="Four designers, one shared idea of rest."
-            intro="Between us we have rested in most of the places we sell, and tested the rest."
+            title="One designer, one shared idea of rest."
+            intro="Peace has rested in most of the places we sell, and tested the rest."
           />
-          <div className="grid grid-4">
+          <div className="grid team-single">
             {team.map((member) => (
               <TeamCard key={member.id} member={member} />
             ))}
@@ -82,7 +82,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand eyebrow={null} heading="Talk to one of the four." body={null} secondaryLabel={null} />
+      <CtaBand eyebrow={null} heading="Talk to Peace." body={null} secondaryLabel={null} />
     </>
   )
 }

@@ -222,48 +222,12 @@
     "model": "api.teammember",
     "pk": 1,
     "fields": {
-      "name": "Nadia Aziz",
-      "role": "Senior Retreat Designer",
-      "focus": "Spa and thermal escapes, Europe and Middle East",
-      "languages": "English, Arabic, French",
-      "initials": "NA",
-      "avatar_url": "images/team-nadia.svg"
-    }
-  },
-  {
-    "model": "api.teammember",
-    "pk": 2,
-    "fields": {
-      "name": "Tunde Okafor",
-      "role": "Retreat Designer",
-      "focus": "West Africa, beach and slow travel",
-      "languages": "English, Yoruba",
-      "initials": "TO",
-      "avatar_url": "images/team-tunde.svg"
-    }
-  },
-  {
-    "model": "api.teammember",
-    "pk": 3,
-    "fields": {
-      "name": "Hannah Price",
-      "role": "Retreat Designer",
-      "focus": "Bali, India and yoga retreats",
-      "languages": "English, Japanese",
-      "initials": "HP",
-      "avatar_url": "images/team-hannah.svg"
-    }
-  },
-  {
-    "model": "api.teammember",
-    "pk": 4,
-    "fields": {
-      "name": "Ravi Kapoor",
-      "role": "Retreat Designer",
-      "focus": "Kerala, ayurveda and solo rest",
-      "languages": "English, Hindi",
-      "initials": "RK",
-      "avatar_url": "images/team-ravi.svg"
+      "name": "Peace Iwegbue",
+      "role": "Founder & Retreat Designer",
+      "focus": "Wellness travel and restorative escapes",
+      "languages": "English",
+      "initials": "PI",
+      "avatar_url": ""
     }
   }
 ]
